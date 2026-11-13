@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SportConnect — Каталог Видів Спорту та Запис до Тренерів (Рівне)</title>
-    <!-- Tailwind CSS -->
+   
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
+   
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
+    
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <script>
@@ -70,14 +70,14 @@
 </head>
 <body class="antialiased pb-20 flex flex-col items-center">
 
-    <!-- Динамічний фон -->
+    
     <div class="bg-shapes">
         <div class="shape shape-1"></div>
         <div class="shape shape-2"></div>
         <div class="shape shape-3"></div>
     </div>
 
-    <!-- Header -->
+    
     <header class="sticky top-0 z-40 w-full bg-slate-900/80 backdrop-blur-xl border-b border-slate-800 shadow-lg flex justify-center">
         <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('catalog')">
@@ -95,10 +95,10 @@
         </div>
     </header>
 
-    <!-- Головна частина -->
+    
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col items-center" id="main-container">
         
-        <!-- Вкладка: КАТАЛОГ -->
+        
         <div id="view-catalog" class="w-full flex flex-col items-center">
             <div class="mb-8 w-full text-center md:flex md:items-end md:justify-between gap-4">
                 <div class="md:text-left text-center w-full">
@@ -106,7 +106,7 @@
                     <p class="text-slate-400 font-medium">Понад 50 спортивних дисциплін, найкращі тренери та сучасні локації міста</p>
                 </div>
                 
-                <!-- Пошукова стрічка -->
+              
                 <div class="mt-6 md:mt-0 relative max-w-md w-full mx-auto md:mx-0">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
                     <input type="text" id="search-input" placeholder="Пошук спорту (напр. Футбол, Гімнастика)..." 
@@ -117,15 +117,14 @@
                 </div>
             </div>
 
-            <!-- Категорії -->
             <div class="w-full flex flex-wrap justify-center gap-2 mb-8" id="categories-container"></div>
 
             <div class="mb-4 text-sm font-semibold text-slate-400 w-full text-center" id="results-count"></div>
 
-            <!-- Сітка спорту -->
+          
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full justify-items-center" id="sports-grid"></div>
 
-            <!-- Порожній стан -->
+           
             <div id="no-results" class="hidden flex flex-col items-center justify-center py-20 text-center bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-3xl w-full max-w-md my-10">
                 <div class="w-20 h-20 bg-slate-800 rounded-full flex items-center justify-center mb-4">
                     <i class="fa-solid fa-magnifying-glass text-3xl text-slate-500"></i>
@@ -135,7 +134,7 @@
             </div>
         </div>
 
-        <!-- Вкладка: МОЇ БРОНЮВАННЯ -->
+   
         <div id="view-bookings" class="hidden w-full flex flex-col items-center">
             <div class="mb-8 flex items-center justify-center gap-4 w-full relative">
                 <button onclick="switchTab('catalog')" class="absolute left-0 w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-slate-700 hover:text-white transition-all shadow-sm">
@@ -149,7 +148,7 @@
 
             <div class="space-y-4 max-w-3xl w-full flex flex-col items-center" id="bookings-list"></div>
 
-            <!-- Порожній стан бронювань -->
+        
             <div id="no-bookings" class="hidden flex flex-col items-center justify-center py-20 text-center max-w-3xl w-full border-2 border-dashed border-slate-800 rounded-3xl bg-slate-900/30 backdrop-blur-md mx-auto">
                 <div class="w-20 h-20 bg-slate-800 shadow-sm rounded-full flex items-center justify-center mb-4 text-slate-400">
                     <i class="fa-regular fa-calendar-xmark text-3xl text-blue-400"></i>
@@ -163,7 +162,7 @@
         </div>
     </main>
 
-    <!-- Модальне вікно бронювання -->
+    
     <div id="modal-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-300 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div id="modal-content" class="bg-slate-900 border border-slate-800 w-full max-w-xl sm:rounded-3xl rounded-t-3xl shadow-2xl transform translate-y-full sm:translate-y-8 opacity-0 transition-all duration-300 max-h-[90vh] flex flex-col text-slate-100">
             
@@ -181,7 +180,7 @@
             </div>
 
             <div class="p-5 overflow-y-auto space-y-6">
-                <!-- Вибір тренера та інтерактивні локації у Рівному -->
+             
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Оберіть тренера та натисніть на локацію для маршруту</label>
                     <div class="space-y-3" id="coaches-list"></div>
@@ -222,7 +221,7 @@
         </div>
     </div>
 
-    <!-- Контейнер Toast -->
+   
     <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
@@ -282,7 +281,7 @@
             { name: 'Спортивний покер', category: 'Розумові', img: 'https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=500&q=80' }
         ];
 
-        // Тренери та реальні спортивні локації у Рівному з посиланнями на Google Maps
+       
         const mockCoaches = [
             { 
                 id: 1, 
