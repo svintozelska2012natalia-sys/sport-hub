@@ -3,26 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SportConnect — Каталог Видів Спорту та Запис до Тренерів (Рівне)</title>
-   
+    <title>Sport Hub — Каталог Видів Спорту та Запис до Тренерів (Рівне)</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-   
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8'
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                        colors: {
+                            brand: {
+                                50: '#eff6ff',
+                                100: '#dbeafe',
+                                500: '#3b82f6',
+                                600: '#2563eb',
+                                700: '#1d4ed8'
+                            }
                         }
                     }
                 }
@@ -30,19 +30,32 @@
         }
     </script>
     <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background-color: #0b0f19; 
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0b0f19;
             color: #f1f5f9;
             position: relative;
             min-height: 100vh;
+            margin: 0;
+            padding-bottom: 5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
         }
-        
+
         .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
         .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.4); }
-        
+
         @keyframes slideUp { from { transform: translate(-50%, 100%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
         .toast-enter { animation: slideUp 0.3s ease-out forwards; }
+
+        @keyframes smsDrop { from { transform: translate(-50%, -120%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+        .sms-banner-enter { animation: smsDrop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         .bg-shapes {
             position: fixed;
@@ -50,6 +63,7 @@
             z-index: -1;
             overflow: hidden;
             background: #0b0f19;
+            pointer-events: none;
         }
         .shape {
             position: absolute;
@@ -66,50 +80,611 @@
             0% { transform: translate(0, 0) scale(1); }
             100% { transform: translate(60px, 90px) scale(1.15); }
         }
+
+        /* Повний набір стилів для всіх класів проєкту (працює і з CDN, і локально/офлайн) */
+        .hidden { display: none !important; }
+        .block { display: block; }
+        .inline { display: inline; }
+        .inline-flex { display: inline-flex; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-end { align-items: flex-end; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-items-center { justify-items: center; }
+        .self-start { align-self: flex-start; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+
+        .space-y-1 > * + * { margin-top: 0.25rem; }
+        .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-5 > * + * { margin-top: 1.25rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-5 { width: 1.25rem; }
+        .w-7 { width: 1.75rem; }
+        .w-9 { width: 2.25rem; }
+        .w-10 { width: 2.5rem; }
+        .w-12 { width: 3rem; }
+        .w-14 { width: 3.5rem; }
+        .w-20 { width: 5rem; }
+        .w-full { width: 100%; }
+        .w-\[92\%\] { width: 92%; }
+        .h-2 { height: 0.5rem; }
+        .h-5 { height: 1.25rem; }
+        .h-7 { height: 1.75rem; }
+        .h-9 { height: 2.25rem; }
+        .h-10 { height: 2.5rem; }
+        .h-12 { height: 3rem; }
+        .h-14 { height: 3.5rem; }
+        .h-16 { height: 4rem; }
+        .h-20 { height: 5rem; }
+        .h-44 { height: 11rem; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-3xl { max-width: 48rem; }
+        .max-w-7xl { max-width: 80rem; }
+        .max-h-\[90vh\] { max-height: 90vh; }
+
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .my-10 { margin-top: 2.5rem; margin-bottom: 2.5rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .ml-1 { margin-left: 0.25rem; }
+        .pl-3 { padding-left: 0.75rem; }
+        .pr-1\.5 { padding-right: 0.375rem; }
+
+        .p-0 { padding: 0; }
+        .p-1 { padding: 0.25rem; }
+        .p-1\.5 { padding: 0.375rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-3\.5 { padding: 0.875rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+        .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+        .pt-4 { padding-top: 1rem; }
+        .pt-8 { padding-top: 2rem; }
+        .pb-20 { padding-bottom: 5rem; }
+        .pl-11 { padding-left: 2.75rem; }
+        .pr-10 { padding-right: 2.5rem; }
+
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; }
+        .top-4 { top: 1rem; }
+        .top-1\/2 { top: 50%; }
+        .bottom-6 { bottom: 1.5rem; }
+        .left-0 { left: 0; }
+        .left-4 { left: 1rem; }
+        .left-1\/2 { left: 50%; }
+        .right-4 { right: 1rem; }
+        .-top-1 { top: -0.25rem; }
+        .-right-1 { right: -0.25rem; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .-translate-y-1\/2 { transform: translateY(-50%); }
+        .translate-y-full { transform: translateY(100%); }
+        .z-40 { z-index: 40; }
+        .z-50 { z-index: 50; }
+        .z-\[60\] { z-index: 60; }
+
+        .overflow-hidden { overflow: hidden; }
+        .overflow-y-auto { overflow-y: auto; }
+        .object-cover { object-fit: cover; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .text-\[10px\] { font-size: 0.625rem; line-height: 0.875rem; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-\[0\.6em\] { letter-spacing: 0.6em; }
+        .leading-relaxed { line-height: 1.625; }
+
+        .text-white { color: #ffffff; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-950 { color: #020617; }
+        .text-blue-300 { color: #93c5fd; }
+        .text-blue-400 { color: #60a5fa; }
+        .text-blue-500 { color: #3b82f6; }
+        .text-emerald-300 { color: #6ee7b7; }
+        .text-emerald-400 { color: #34d399; }
+
+        .bg-white { background-color: #ffffff; }
+        .bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+        .bg-slate-700 { background-color: #334155; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/95 { background-color: rgba(30, 41, 59, 0.95); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/30 { background-color: rgba(15, 23, 42, 0.3); }
+        .bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.5); }
+        .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950 { background-color: #020617; }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.8); }
+        .bg-blue-500\/20 { background-color: rgba(59, 130, 246, 0.2); }
+        .bg-blue-600 { background-color: #2563eb; }
+        .bg-blue-950 { background-color: #172554; }
+        .bg-blue-950\/60 { background-color: rgba(23, 37, 84, 0.6); }
+        .bg-blue-950\/80 { background-color: rgba(23, 37, 84, 0.8); }
+        .bg-emerald-950\/40 { background-color: rgba(2, 44, 34, 0.4); }
+        .bg-red-500 { background-color: #ef4444; }
+        .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #3b82f6, #1d4ed8); }
+
+        .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-900:hover { background-color: #0f172a; }
+        .hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+        .hover\:bg-red-500:hover { background-color: #ef4444; }
+        .hover\:text-white:hover { color: #ffffff; }
+        .hover\:underline:hover { text-decoration: underline; }
+
+        .border { border: 1px solid #1e293b; }
+        .border-2 { border: 2px solid #3b82f6; }
+        .border-b { border-bottom: 1px solid #1e293b; }
+        .border-t { border-top: 1px solid #1e293b; }
+        .border-dashed { border-style: dashed; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-900 { border-color: #0f172a; }
+        .border-blue-500 { border-color: #3b82f6; }
+        .border-blue-500\/40 { border-color: rgba(59, 130, 246, 0.4); }
+        .border-blue-900 { border-color: #1e3a8a; }
+        .border-emerald-800\/70 { border-color: rgba(6, 95, 70, 0.7); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.35); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.4); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.45); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65); }
+        .shadow-blue-500\/30 { box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.35); }
+
+        .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .backdrop-blur-xl { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+
+        .transition-all { transition: all 0.2s ease; }
+        .transition-colors { transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
+        .transition-opacity { transition: opacity 0.3s ease; }
+        .opacity-0 { opacity: 0; }
+        .opacity-100 { opacity: 1; }
+
+        input, button {
+            font-family: inherit;
+            outline: none;
+        }
+        input::placeholder {
+            color: #64748b;
+        }
+        input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+        }
+        button {
+            cursor: pointer;
+            border-style: solid;
+        }
+
+        /* Картки спорту */
+        .sport-card {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid #1e293b;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(12px);
+        }
+        .sport-card-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 11rem;
+            overflow: hidden;
+        }
+        .sport-card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .sport-card:hover .sport-card-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        @media (min-width: 640px) {
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:p-4 { padding: 1rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-7 { padding: 1.75rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:inline { display: inline; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:flex-col { flex-direction: column; }
+            .sm\:items-center { align-items: center; }
+            .sm\:items-end { align-items: flex-end; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+            .sm\:rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+            .sm\:rounded-b-3xl { border-bottom-left-radius: 1.5rem; border-bottom-right-radius: 1.5rem; }
+            .sm\:translate-y-8 { transform: translateY(2rem); }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .md\:flex { display: flex; }
+            .md\:block { display: block; }
+            .md\:flex-row { flex-direction: row; }
+            .md\:items-center { align-items: center; }
+            .md\:items-end { align-items: flex-end; }
+            .md\:justify-between { justify-content: space-between; }
+            .md\:text-left { text-align: left; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+            .md\:mt-0 { margin-top: 0; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+        }
     </style>
 </head>
 <body class="antialiased pb-20 flex flex-col items-center">
 
-    
     <div class="bg-shapes">
         <div class="shape shape-1"></div>
         <div class="shape shape-2"></div>
         <div class="shape shape-3"></div>
     </div>
 
-    
-    <header class="sticky top-0 z-40 w-full bg-slate-900/80 backdrop-blur-xl border-b border-slate-800 shadow-lg flex justify-center">
-        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Спливаюче SMS-повідомлення від Sport Hub -->
+    <div id="sms-push-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md bg-slate-800/95 backdrop-blur-xl border border-slate-700 rounded-2xl p-4 shadow-2xl sms-banner-enter">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-comment-sms text-lg"></i>
+            </div>
+            <div class="flex-1 text-left min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-white truncate">SMS • Sport Hub</span>
+                    <span class="text-[11px] text-slate-400 shrink-0">щойно</span>
+                </div>
+                <p id="sms-push-text" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+                <div class="mt-2.5 flex items-center gap-2">
+                    <button type="button" onclick="applySmsCode()" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition-colors">
+                        Вставити код
+                    </button>
+                    <button type="button" onclick="hideSmsBanner()" class="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-900 text-slate-400 hover:text-white text-[11px] font-semibold transition-colors">
+                        Закрити
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Шапка (видима лише після входу) -->
+    <header id="app-header" class="hidden sticky top-0 z-40 w-full bg-slate-900/80 backdrop-blur-xl border-b border-slate-800 shadow-lg flex justify-center">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('catalog')">
                 <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
                     <i class="fa-solid fa-bolt text-lg"></i>
                 </div>
-                <span class="font-extrabold text-xl tracking-tight text-white">Sport<span class="text-blue-500">Connect</span> <span class="text-xs font-semibold px-2 py-0.5 bg-blue-950 text-blue-400 rounded-md border border-blue-900 ml-1">Рівне</span></span>
+                <span class="font-extrabold text-xl tracking-tight text-white">Sport <span class="text-blue-500">Hub</span> <span class="text-xs font-semibold px-2 py-0.5 bg-blue-950 text-blue-400 rounded-md border border-blue-900 ml-1 hidden sm:inline">Рівне</span></span>
             </div>
-            
-            <button onclick="switchTab('bookings')" class="relative group flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-full transition-all shadow-sm text-slate-200">
-                <i class="fa-regular fa-calendar-check text-blue-400"></i>
-                <span class="font-bold text-sm hidden sm:block">Мої записи</span>
-                <span id="badge-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-slate-900 hidden">0</span>
-            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="switchTab('bookings')" class="relative group flex items-center gap-2 px-3.5 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-full transition-all shadow-sm text-slate-200">
+                    <i class="fa-regular fa-calendar-check text-blue-400"></i>
+                    <span class="font-bold text-sm hidden md:block">Мої записи</span>
+                    <span id="badge-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-slate-900 hidden">0</span>
+                </button>
+
+                <div id="auth-header-area"></div>
+            </div>
         </div>
     </header>
 
-    
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col items-center" id="main-container">
-        
-        
+    <!-- Обов'язковий екран входу або створення акаунта -->
+    <section id="gate-screen" class="min-h-screen w-full flex items-center justify-center px-4 py-10">
+        <div class="bg-slate-900/90 backdrop-blur-xl border border-slate-800 w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-7 text-slate-100">
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-blue-500/30 mb-3">
+                    <i class="fa-solid fa-bolt text-2xl"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Sport Hub Рівне</span>
+                <h1 class="text-2xl font-extrabold text-white mt-1">Вхід або створення акаунта</h1>
+                <p class="text-xs text-slate-400 mt-1">Увійдіть або створіть акаунт, щоб переглядати каталог видів спорту та записуватись до тренерів.</p>
+            </div>
+
+            <!-- Перемикач способу входу -->
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 mb-5">
+                <button type="button" id="tab-account" onclick="switchAuthMethod('account')" class="auth-tab py-2 px-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Акаунт</span>
+                </button>
+                <button type="button" id="tab-phone" onclick="switchAuthMethod('phone')" class="auth-tab py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Телефон</span>
+                </button>
+                <button type="button" id="tab-apple" onclick="switchAuthMethod('apple')" class="auth-tab py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-apple text-sm"></i>
+                    <span>Apple</span>
+                </button>
+            </div>
+
+            <!-- 1. Обліковий запис: Вхід або Створення акаунта -->
+            <div id="auth-form-account" class="space-y-4">
+                <div class="grid grid-cols-2 gap-2 bg-slate-950/70 p-1 rounded-xl border border-slate-800/80">
+                    <button type="button" id="mode-login-btn" onclick="setAccountMode('login')" class="py-2 rounded-lg text-xs font-bold bg-slate-800 text-white transition-all">
+                        Увійти
+                    </button>
+                    <button type="button" id="mode-register-btn" onclick="setAccountMode('register')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">
+                        Створити акаунт
+                    </button>
+                </div>
+
+                <form onsubmit="handleAccountSubmit(event)" class="space-y-3.5">
+                    <div id="register-name-group" class="hidden">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Ваше ім'я</label>
+                        <input type="text" id="auth-name" placeholder="Наприклад, Наталя"
+                            class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-white placeholder-slate-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Електронна пошта</label>
+                        <input type="email" id="auth-email" required placeholder="name@example.com"
+                            class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-white placeholder-slate-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Пароль</label>
+                        <input type="password" id="auth-password" required minlength="4" placeholder="••••••••"
+                            class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-white placeholder-slate-500">
+                    </div>
+                    <button type="submit" id="account-submit-btn" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Увійти в обліковий запис</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 2. Номер телефону -> SMS від Sport Hub -> Ім'я, Прізвище, Вік -->
+            <div id="auth-form-phone" class="space-y-4 hidden">
+                <form id="phone-step-sms" onsubmit="verifyPhoneSms(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Номер телефону</label>
+                        <div class="flex gap-2">
+                            <input type="tel" id="auth-phone" required placeholder="+380 67 123 45 67"
+                                class="flex-1 px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-white placeholder-slate-500">
+                            <button type="button" onclick="sendSmsCode()" id="send-sms-btn" class="px-3.5 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-400 font-bold text-xs rounded-xl transition-all shrink-0">
+                                SMS
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="sms-code-block" class="hidden space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Код із SMS (4 цифри)</label>
+                            <button type="button" onclick="sendSmsCode()" class="text-[11px] font-semibold text-blue-400 hover:underline">Надіслати ще раз</button>
+                        </div>
+                        <input type="text" id="auth-sms" inputmode="numeric" maxlength="4" placeholder="• • • •"
+                            class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-base text-white text-center tracking-[0.6em] font-extrabold placeholder-slate-500">
+                        <p id="sms-hint" class="text-[11px] text-emerald-400 text-center"></p>
+                    </div>
+
+                    <button type="submit" id="phone-sms-submit-btn" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-comment-sms"></i>
+                        <span>Отримати SMS-код</span>
+                    </button>
+                </form>
+
+                <!-- Крок 3: Заповнення даних (Ім'я, Прізвище, Вік) після підтвердження SMS -->
+                <form id="phone-step-profile" onsubmit="completePhoneProfile(event)" class="space-y-3.5 hidden">
+                    <div class="p-3 rounded-2xl bg-emerald-950/40 border border-emerald-800/70 flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-xs text-emerald-300 font-semibold">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span id="verified-phone-label">Номер підтверджено</span>
+                        </div>
+                        <button type="button" onclick="resetPhoneSteps()" class="text-[11px] text-slate-400 hover:text-white underline">Змінити</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Ім'я</label>
+                            <input type="text" id="phone-first-name" required placeholder="Наталя"
+                                class="w-full px-3.5 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-white placeholder-slate-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Прізвище</label>
+                            <input type="text" id="phone-last-name" required placeholder="Ковальчук"
+                                class="w-full px-3.5 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-white placeholder-slate-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Вік (років)</label>
+                        <input type="number" id="phone-age" required min="5" max="100" placeholder="14"
+                            class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-white placeholder-slate-500">
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Зберегти дані та увійти</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 3. Apple ID -->
+            <div id="auth-form-apple" class="space-y-4 hidden">
+                <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-center space-y-2">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-white text-slate-950 flex items-center justify-center text-2xl shadow">
+                        <i class="fa-brands fa-apple"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-sm">Вхід через Apple ID</h3>
+                    <p class="text-xs text-slate-400">Швидкий вхід з iPhone, iPad або Mac. Профіль і записи збережуться автоматично.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Ім'я профілю Apple (необов'язково)</label>
+                    <input type="text" id="auth-apple-name" placeholder="Apple Користувач"
+                        class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-white placeholder-slate-500">
+                </div>
+                <button type="button" onclick="handleAppleLogin()" class="w-full py-3.5 bg-white hover:bg-slate-200 text-slate-950 font-extrabold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-apple text-lg"></i>
+                    <span>Продовжити з Apple</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основний контент (прихований до входу) -->
+    <main class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col items-center" id="main-container">
+
+        <!-- Привітальний блок та особистий кабінет після входу -->
+        <div id="welcome-banner" class="w-full mb-8 p-5 sm:p-6 rounded-3xl bg-slate-900/90 border border-blue-500/40 shadow-xl backdrop-blur-xl space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-400">
+                        <i class="fa-solid fa-hand-sparkles"></i>
+                        <span>Вітаємо у Sport Hub Рівне</span>
+                    </span>
+                    <h2 id="welcome-greeting" class="text-xl sm:text-2xl font-extrabold text-white"></h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+                        <strong>Sport Hub</strong> — це зручний сервіс для пошуку спортивних дисциплін, вибору тренерів і бронювання тренувань на спортивних базах м. Рівне (зокрема <strong>Sport Life Рівне</strong>, <strong>спортивний зал «Авангард»</strong>, <strong>школа №26</strong>, <strong>школа №27</strong> та <strong>Рівненський обласний науковий ліцей</strong> для настільного тенісу). Коли ви відвідаєте <strong>9 тренувань з будь-якого виду спорту</strong>, на <strong>10-те тренування</strong> вас чекає <strong>знижка 15%</strong>!
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="switchTab('bookings')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+                        Мої записи
+                    </button>
+                    <button type="button" onclick="dismissWelcomeBanner()" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white transition-all">
+                        Зрозуміло
+                    </button>
+                </div>
+            </div>
+
+            <!-- Особистий кабінет: лічильник тренувань, 10-те зі знижкою 15% та улюблений вид спорту -->
+            <div id="personal-cabinet" class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-4 border-t border-slate-800">
+                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Особистий кабінет • Тренувань</div>
+                    <div id="cabinet-total-workouts" class="text-lg font-extrabold text-white">0 тренувань</div>
+                    <div id="cabinet-bonus-status" class="text-xs text-blue-300">До 10-го тренування зі знижкою 15%: ще 10</div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Улюблений вид спорту</div>
+                    <div id="cabinet-favorite-sport" class="text-lg font-extrabold text-white">Ще не визначено</div>
+                    <div id="cabinet-favorite-meta" class="text-xs text-slate-400">Запишіться на тренування, щоб визначити найчастіший спорт</div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Бонус 15%</span>
+                        <span id="cabinet-cycle-label" class="text-xs font-bold text-blue-400">0 / 9</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                        <div id="cabinet-progress-bar" class="h-full bg-blue-600 transition-all" style="width: 0%;"></div>
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <button type="button" onclick="logCompletedWorkout()" class="text-xs font-bold text-blue-400 hover:underline">
+                            + Відмітити тренування як відвідане
+                        </button>
+                        <button type="button" onclick="resetWorkoutsToZero()" class="text-xs font-bold text-slate-400 hover:text-white hover:underline">
+                            Скинути до 0
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Каталог -->
         <div id="view-catalog" class="w-full flex flex-col items-center">
             <div class="mb-8 w-full text-center md:flex md:items-end md:justify-between gap-4">
                 <div class="md:text-left text-center w-full">
                     <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-2 tracking-tight">Каталог видів спорту в м. Рівне</h1>
                     <p class="text-slate-400 font-medium">Понад 50 спортивних дисциплін, найкращі тренери та сучасні локації міста</p>
                 </div>
-                
-              
+
                 <div class="mt-6 md:mt-0 relative max-w-md w-full mx-auto md:mx-0">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="search-input" placeholder="Пошук спорту (напр. Футбол, Гімнастика)..." 
+                    <input type="text" id="search-input" placeholder="Пошук спорту (напр. Футбол, Гімнастика)..."
                         class="w-full pl-11 pr-10 py-3.5 bg-slate-900/80 backdrop-blur-md border border-slate-700 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-slate-900 text-white transition-all font-medium placeholder-slate-500 text-center sm:text-left">
                     <button id="clear-search" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white hidden">
                         <i class="fa-solid fa-xmark"></i>
@@ -121,10 +696,8 @@
 
             <div class="mb-4 text-sm font-semibold text-slate-400 w-full text-center" id="results-count"></div>
 
-          
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full justify-items-center" id="sports-grid"></div>
 
-           
             <div id="no-results" class="hidden flex flex-col items-center justify-center py-20 text-center bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-3xl w-full max-w-md my-10">
                 <div class="w-20 h-20 bg-slate-800 rounded-full flex items-center justify-center mb-4">
                     <i class="fa-solid fa-magnifying-glass text-3xl text-slate-500"></i>
@@ -134,7 +707,7 @@
             </div>
         </div>
 
-   
+        <!-- Мої записи -->
         <div id="view-bookings" class="hidden w-full flex flex-col items-center">
             <div class="mb-8 flex items-center justify-center gap-4 w-full relative">
                 <button onclick="switchTab('catalog')" class="absolute left-0 w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-slate-700 hover:text-white transition-all shadow-sm">
@@ -148,7 +721,6 @@
 
             <div class="space-y-4 max-w-3xl w-full flex flex-col items-center" id="bookings-list"></div>
 
-        
             <div id="no-bookings" class="hidden flex flex-col items-center justify-center py-20 text-center max-w-3xl w-full border-2 border-dashed border-slate-800 rounded-3xl bg-slate-900/30 backdrop-blur-md mx-auto">
                 <div class="w-20 h-20 bg-slate-800 shadow-sm rounded-full flex items-center justify-center mb-4 text-slate-400">
                     <i class="fa-regular fa-calendar-xmark text-3xl text-blue-400"></i>
@@ -162,10 +734,10 @@
         </div>
     </main>
 
-    
+    <!-- Модалка запису до тренера -->
     <div id="modal-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-300 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div id="modal-content" class="bg-slate-900 border border-slate-800 w-full max-w-xl sm:rounded-3xl rounded-t-3xl shadow-2xl transform translate-y-full sm:translate-y-8 opacity-0 transition-all duration-300 max-h-[90vh] flex flex-col text-slate-100">
-            
+
             <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-900 sm:rounded-t-3xl rounded-t-3xl shrink-0">
                 <div class="flex items-center gap-4">
                     <img id="modal-sport-img" src="" alt="" class="w-14 h-14 rounded-2xl object-cover shadow-md border border-slate-700">
@@ -180,7 +752,6 @@
             </div>
 
             <div class="p-5 overflow-y-auto space-y-6">
-             
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Оберіть тренера та натисніть на локацію для маршруту</label>
                     <div class="space-y-3" id="coaches-list"></div>
@@ -221,189 +792,391 @@
         </div>
     </div>
 
-   
     <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
         const sportsData = [
-            { name: 'Футбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500&q=80' },
-            { name: 'Баскетбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&q=80' },
-            { name: 'Волейбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=500&q=80' },
-            { name: 'Пляжний волейбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1592656094267-764a45160876?w=500&q=80' },
-            { name: 'Гандбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=500&q=80' },
-            { name: 'Регбі-7', category: 'Командні', img: 'https://images.unsplash.com/photo-1519311965067-36d3e5f33d39?w=500&q=80' },
-            { name: 'Американський футбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=500&q=80' },
-            { name: 'Водне поло', category: 'Командні', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=500&q=80' },
-            { name: 'Бейсбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?w=500&q=80' },
-            { name: 'Гольф', category: 'Командні', img: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=500&q=80' },
-            { name: 'Великий теніс', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?w=500&q=80' },
-            { name: 'Настільний теніс', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1534158914592-062992fbe900?w=500&q=80' },
-            { name: 'Бадмінтон', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=500&q=80' },
-            { name: 'Падел', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=500&q=80' },
-            { name: 'Сквош', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=500&q=80' },
-            { name: 'Легка атлетика', category: 'Легка атлетика', img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&q=80' },
-            { name: 'Біг', category: 'Легка атлетика', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=500&q=80' },
-            { name: 'Марафон', category: 'Легка атлетика', img: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=500&q=80' },
-            { name: 'Триатлон', category: 'Легка атлетика', img: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=500&q=80' },
-            { name: 'Плавання', category: 'Водні', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=500&q=80' },
-            { name: 'Серфінг', category: 'Водні', img: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=500&q=80' },
-            { name: 'Дайвінг', category: 'Водні', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=500&q=80' },
-            { name: 'Віндсерфінг', category: 'Водні', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80' },
-            { name: 'Веслування', category: 'Водні', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=500&q=80' },
-            { name: 'Спортивна гімнастика', category: 'Гімнастика', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80' },
-            { name: 'Художня гімнастика', category: 'Гімнастика', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80' },
-            { name: 'Акробатика', category: 'Гімнастика', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80' },
-            { name: 'Брейк-данс', category: 'Гімнастика', img: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=500&q=80' },
-            { name: 'Бокс', category: 'Бойові', img: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=500&q=80' },
-            { name: 'Дзюдо', category: 'Бойові', img: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=500&q=80' },
-            { name: 'Карате', category: 'Бойові', img: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?w=500&q=80' },
-            { name: 'Тхеквондо', category: 'Бойові', img: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=500&q=80' },
-            { name: 'ММА (Змішані єдиноборства)', category: 'Бойові', img: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=500&q=80' },
-            { name: 'Фехтування', category: 'Бойові', img: 'https://images.unsplash.com/photo-1589487391730-58f20eb2c308?w=500&q=80' },
-            { name: 'Шосейний велоспорт', category: 'Велоспорт', img: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=500&q=80' },
-            { name: 'Маунтенбайк (MTB)', category: 'Велоспорт', img: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=500&q=80' },
-            { name: 'BMX', category: 'Велоспорт', img: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=500&q=80' },
-            { name: 'Гірськолижний спорт', category: 'Зимові', img: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&q=80' },
-            { name: 'Сноубординг', category: 'Зимові', img: 'https://images.unsplash.com/photo-1520116468816-95b69f847357?w=500&q=80' },
-            { name: 'Фігурне катання', category: 'Зимові', img: 'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?w=500&q=80' },
-            { name: 'Хокей з шайбою', category: 'Зимові', img: 'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?w=500&q=80' },
-            { name: 'Біатлон', category: 'Зимові', img: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&q=80' },
-            { name: 'Важка атлетика', category: 'Силові', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&q=80' },
-            { name: 'Паверліфтинг', category: 'Силові', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&q=80' },
-            { name: 'Бодібілдинг', category: 'Силові', img: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80' },
-            { name: 'Стронгмен', category: 'Силові', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&q=80' },
-            { name: 'Скелелазіння', category: 'Екстрим', img: 'https://images.unsplash.com/photo-1522163182402-834f871fd851?w=500&q=80' },
-            { name: 'Скейтбординг', category: 'Екстрим', img: 'https://images.unsplash.com/photo-1520116468816-95b69f847357?w=500&q=80' },
-            { name: 'Паркур', category: 'Екстрим', img: 'https://images.unsplash.com/photo-1520116468816-95b69f847357?w=500&q=80' },
-            { name: 'Парашутизм', category: 'Екстрим', img: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=500&q=80' },
-            { name: 'Шахи', category: 'Розумові', img: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=500&q=80' },
-            { name: 'Шашки', category: 'Розумові', img: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=500&q=80' },
-            { name: 'Спортивний покер', category: 'Розумові', img: 'https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=500&q=80' }
+            { name: 'Футбол', category: 'Командні', img: 'https://i.pinimg.com/736x/e8/eb/80/e8eb80e180d57e4e9d4a5e19e97791ce.jpg' },
+            { name: 'Баскетбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80' },
+            { name: 'Волейбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=600&q=80' },
+            { name: 'Пляжний волейбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1592656094267-764a45160876?w=600&q=80' },
+            { name: 'Гандбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=600&q=80' },
+            { name: 'Регбі-7', category: 'Командні', img: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&q=80' },
+            { name: 'Американський футбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=600&q=80' },
+            { name: 'Водне поло', category: 'Командні', img: 'https://images.unsplash.com/photo-1519315901367-f34ff9154487?w=600&q=80' },
+            { name: 'Бейсбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?w=600&q=80' },
+            { name: 'Гольф', category: 'Командні', img: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=600&q=80' },
+            { name: 'Великий теніс', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?w=600&q=80' },
+            { name: 'Настільний теніс', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1534158914592-062992fbe900?w=600&q=80' },
+            { name: 'Бадмінтон', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&q=80' },
+            { name: 'Падел', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=600&q=80' },
+            { name: 'Сквош', category: 'Ракеткові', img: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=600&q=80' },
+            { name: 'Легка атлетика', category: 'Легка атлетика', img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80' },
+            { name: 'Біг', category: 'Легка атлетика', img: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80' },
+            { name: 'Марафон', category: 'Легка атлетика', img: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=600&q=80' },
+            { name: 'Триатлон', category: 'Легка атлетика', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80' },
+            { name: 'Плавання', category: 'Водні', img: 'https://images.unsplash.com/photo-1600965962102-9d260a71890d?w=600&q=80' },
+            { name: 'Серфінг', category: 'Водні', img: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&q=80' },
+            { name: 'Дайвінг', category: 'Водні', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80' },
+            { name: 'Віндсерфінг', category: 'Водні', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80' },
+            { name: 'Веслування', category: 'Водні', img: 'https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=600&q=80' },
+            { name: 'Спортивна гімнастика', category: 'Гімнастика', img: 'https://i.pinimg.com/736x/96/1c/9e/961c9e3e9b20b89bd23a23ceefe8efac.jpg' },
+            { name: 'Художня гімнастика', category: 'Гімнастика', img: 'https://i.pinimg.com/736x/0d/40/b2/0d40b2f05d350a0a25e57227a7ffd3c8.jpg' },
+            { name: 'Акробатика', category: 'Гімнастика', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80' },
+            { name: 'Брейк-данс', category: 'Гімнастика', img: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&q=80' },
+            { name: 'Бокс', category: 'Бойові', img: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80' },
+            { name: 'Дзюдо', category: 'Бойові', img: 'https://images.unsplash.com/photo-1564415315949-7a0c4c73aab4?w=600&q=80' },
+            { name: 'Карате', category: 'Бойові', img: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?w=600&q=80' },
+            { name: 'Тхеквондо', category: 'Бойові', img: 'https://images.unsplash.com/photo-1599058917765-a780eda07a3e?w=600&q=80' },
+            { name: 'Кікбоксинг', category: 'Бойові', img: 'https://images.unsplash.com/photo-1591117207239-788bf8de6c3b?w=600&q=80' },
+            { name: 'ММА', category: 'Бойові', img: 'https://images.unsplash.com/photo-1509563268479-0f004cf3f58b?w=600&q=80' },
+            { name: 'Вільна боротьба', category: 'Бойові', img: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80' },
+            { name: 'Фехтування', category: 'Бойові', img: 'https://images.unsplash.com/photo-1511886929837-354d827aae26?w=600&q=80' },
+            { name: 'Велоспорт', category: 'Велоспорт', img: 'https://i.pinimg.com/736x/cc/44/24/cc4424ac1e9ba7716dbfe764a650c9bf.jpg' },
+            { name: 'BMX', category: 'Велоспорт', img: 'https://images.unsplash.com/photo-1541625602330-2277a4c46182?w=600&q=80' },
+            { name: 'Маунтінбайк', category: 'Велоспорт', img: 'https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?w=600&q=80' },
+            { name: 'Лижний спорт', category: 'Зимові', img: 'https://images.unsplash.com/photo-1551524559-8af4e6624178?w=600&q=80' },
+            { name: 'Сноубординг', category: 'Зимові', img: 'https://images.unsplash.com/photo-1522056615691-da7b8106c665?w=600&q=80' },
+            { name: 'Фігурне катання', category: 'Зимові', img: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&q=80' },
+            { name: 'Хокей', category: 'Зимові', img: 'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?w=600&q=80' },
+            { name: 'Важка атлетика', category: 'Силові', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80' },
+            { name: 'Пауерліфтинг', category: 'Силові', img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80' },
+            { name: 'Кросфіт', category: 'Силові', img: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&q=80' },
+            { name: 'Воркаут', category: 'Силові', img: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=600&q=80' },
+            { name: 'Скелелазіння', category: 'Екстрим', img: 'https://images.unsplash.com/photo-1522163182402-834f871fd851?w=600&q=80' },
+            { name: 'Скейтбординг', category: 'Екстрим', img: 'https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=600&q=80' },
+            { name: 'Паркур', category: 'Екстрим', img: 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=600&q=80' },
+            { name: 'Шахи', category: 'Розумові', img: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=600&q=80' },
+            { name: 'Кіберспорт', category: 'Розумові', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80' }
         ];
 
-       
-        const mockCoaches = [
-            { 
-                id: 1, 
-                name: 'Олександр Шевченко', 
-                rating: 4.9, 
-                price: 400, 
-                exp: '8 років досвіду', 
-                location: 'Стадіон «Авангард»',
-                address: 'вул. Замкова, 34, Рівне',
-                mapUrl: 'https://maps.google.com/?cid=18067692942554320182&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ'
-            },
-            { 
-                id: 2, 
-                name: 'Марія Коваленко', 
-                rating: 5.0, 
-                price: 500, 
-                exp: '10 років досвіду', 
-                location: 'Футбольна академія «Олімп»',
-                address: 'вул. Гайдамацька, 15, Рівне',
-                mapUrl: 'https://maps.google.com/?cid=12227933021284128447&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ'
-            },
-            { 
-                id: 3, 
-                name: 'Андрій Мельник', 
-                rating: 4.8, 
-                price: 350, 
-                exp: '5 років досвіду', 
-                location: 'Футбольна академія «Лідер»',
-                address: 'вул. Назара Небожинського, 24, Рівне',
-                mapUrl: 'https://maps.google.com/?cid=9932330154064245982&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ'
-            }
+        const rivneLocations = [
+            { name: 'Sport Life Рівне', address: 'м. Рівне, вул. Гагаріна, 16' },
+            { name: 'Спортивний зал «Авангард»', address: 'м. Рівне, вул. Замкова, 34' },
+            { name: 'Школа №26', address: 'м. Рівне, вул. Київська, 74' },
+            { name: 'Школа №27', address: 'м. Рівне, вул. Євгена Коновальця, 17' },
+            { name: 'Рівненський обласний науковий ліцей', address: 'м. Рівне, вул. Вадима Богомола, 38' }
         ];
 
+        const coachesPool = [
+            { name: 'Олександр Мельник', exp: '9 років досвіду', rating: '4.9', price: 350 },
+            { name: 'Ірина Ковальчук', exp: '7 років досвіду', rating: '5.0', price: 400 },
+            { name: 'Дмитро Савчук', exp: '11 років досвіду', rating: '4.8', price: 320 },
+            { name: 'Анна Бойко', exp: '6 років досвіду', rating: '4.9', price: 380 }
+        ];
+
+        let currentUser = JSON.parse(localStorage.getItem('sporthub_user') || 'null');
+        let bookings = [];
+        let completedWorkouts = [];
         let selectedCategory = 'Всі';
-        let currentSport = null;
-        let selectedCoach = mockCoaches[0];
+        let accountMode = 'login';
+        let generatedSmsCode = '';
+        let verifiedPhoneNumber = '';
+        let selectedSport = null;
+        let selectedCoachIndex = 0;
         let selectedHours = 1;
-        let bookings = JSON.parse(localStorage.getItem('sportConnect_bookings_rivne_maps') || '[]');
+        let welcomeDismissed = false;
 
-        document.addEventListener('DOMContentLoaded', () => {
+        function getUserStorageKey(user) {
+            if (!user) return 'guest';
+            const rawId = `${user.provider || 'user'}_${user.detail || user.name || 'default'}`.toLowerCase().trim();
+            return encodeURIComponent(rawId);
+        }
+
+        function loadUserPerks(user) {
+            const key = getUserStorageKey(user);
+            bookings = JSON.parse(localStorage.getItem(`sporthub_bookings_${key}`) || '[]');
+            completedWorkouts = JSON.parse(localStorage.getItem(`sporthub_completed_workouts_${key}`) || '[]');
+            welcomeDismissed = localStorage.getItem(`sporthub_welcome_dismissed_${key}`) === '1';
+        }
+
+        function saveUserPerks() {
+            if (!currentUser) return;
+            const key = getUserStorageKey(currentUser);
+            localStorage.setItem(`sporthub_bookings_${key}`, JSON.stringify(bookings));
+            localStorage.setItem(`sporthub_completed_workouts_${key}`, JSON.stringify(completedWorkouts));
+            localStorage.setItem(`sporthub_welcome_dismissed_${key}`, welcomeDismissed ? '1' : '0');
+        }
+
+        loadUserPerks(currentUser);
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2';
+            toast.innerHTML = `<i class="fa-solid fa-circle-info text-blue-400"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        function switchAuthMethod(method) {
+            ['account', 'phone', 'apple'].forEach(m => {
+                const tab = document.getElementById(`tab-${m}`);
+                const form = document.getElementById(`auth-form-${m}`);
+                if (m === method) {
+                    tab.className = 'auth-tab py-2 px-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow transition-all flex items-center justify-center gap-1.5';
+                    form.classList.remove('hidden');
+                } else {
+                    tab.className = 'auth-tab py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5';
+                    form.classList.add('hidden');
+                }
+            });
+        }
+
+        function setAccountMode(mode) {
+            accountMode = mode;
+            const loginBtn = document.getElementById('mode-login-btn');
+            const regBtn = document.getElementById('mode-register-btn');
+            const nameGroup = document.getElementById('register-name-group');
+            const submitBtn = document.getElementById('account-submit-btn');
+
+            if (mode === 'login') {
+                loginBtn.className = 'py-2 rounded-lg text-xs font-bold bg-slate-800 text-white transition-all';
+                regBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+                nameGroup.classList.add('hidden');
+                submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Увійти в обліковий запис</span>';
+            } else {
+                regBtn.className = 'py-2 rounded-lg text-xs font-bold bg-slate-800 text-white transition-all';
+                loginBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+                nameGroup.classList.remove('hidden');
+                submitBtn.innerHTML = '<i class="fa-solid fa-user-plus"></i><span>Створити обліковий запис</span>';
+            }
+        }
+
+        function handleAccountSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value.trim();
+            const nameInput = document.getElementById('auth-name').value.trim();
+            const displayName = accountMode === 'register' && nameInput ? nameInput : email.split('@')[0];
+            completeLogin({ name: displayName, detail: email, provider: 'account' });
+        }
+
+        function sendSmsCode() {
+            const phone = document.getElementById('auth-phone').value.trim();
+            if (!phone || phone.length < 7) {
+                showToast('Введіть коректний номер телефону');
+                return;
+            }
+            generatedSmsCode = String(Math.floor(1000 + Math.random() * 9000));
+            document.getElementById('sms-code-block').classList.remove('hidden');
+            document.getElementById('sms-hint').textContent = `Код підтвердження: ${generatedSmsCode}`;
+            document.getElementById('phone-sms-submit-btn').innerHTML = '<i class="fa-solid fa-check"></i><span>Підтвердити SMS-код</span>';
+
+            document.getElementById('sms-push-text').textContent = `Ваш код для входу в Sport Hub Рівне: ${generatedSmsCode}. Нікому не повідомляйте його.`;
+            document.getElementById('sms-push-banner').classList.remove('hidden');
+        }
+
+        function applySmsCode() {
+            document.getElementById('auth-sms').value = generatedSmsCode;
+            hideSmsBanner();
+        }
+
+        function hideSmsBanner() {
+            document.getElementById('sms-push-banner').classList.add('hidden');
+        }
+
+        function verifyPhoneSms(e) {
+            e.preventDefault();
+            if (!generatedSmsCode) {
+                sendSmsCode();
+                return;
+            }
+            const entered = document.getElementById('auth-sms').value.trim();
+            if (entered !== generatedSmsCode) {
+                showToast('Невірний код із SMS');
+                return;
+            }
+            verifiedPhoneNumber = document.getElementById('auth-phone').value.trim();
+            document.getElementById('verified-phone-label').textContent = `${verifiedPhoneNumber} підтверджено`;
+            document.getElementById('phone-step-sms').classList.add('hidden');
+            document.getElementById('phone-step-profile').classList.remove('hidden');
+            hideSmsBanner();
+        }
+
+        function resetPhoneSteps() {
+            generatedSmsCode = '';
+            document.getElementById('sms-code-block').classList.add('hidden');
+            document.getElementById('phone-step-profile').classList.add('hidden');
+            document.getElementById('phone-step-sms').classList.remove('hidden');
+            document.getElementById('phone-sms-submit-btn').innerHTML = '<i class="fa-solid fa-comment-sms"></i><span>Отримати SMS-код</span>';
+        }
+
+        function completePhoneProfile(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('phone-first-name').value.trim();
+            const lastName = document.getElementById('phone-last-name').value.trim();
+            const age = document.getElementById('phone-age').value.trim();
+            completeLogin({
+                name: `${firstName} ${lastName}`,
+                detail: `${verifiedPhoneNumber} • ${age} р.`,
+                provider: 'phone'
+            });
+        }
+
+        function handleAppleLogin() {
+            const customName = document.getElementById('auth-apple-name').value.trim() || 'Apple Користувач';
+            completeLogin({ name: customName, detail: `Apple ID • ${customName}`, provider: 'apple' });
+        }
+
+        function completeLogin(user) {
+            currentUser = user;
+            localStorage.setItem('sporthub_user', JSON.stringify(user));
+            loadUserPerks(user);
+            renderAppState();
+            showToast(`Вітаємо у Sport Hub, ${user.name}!`);
+        }
+
+        function dismissWelcomeBanner() {
+            welcomeDismissed = true;
+            saveUserPerks();
+            document.getElementById('welcome-banner').classList.add('hidden');
+        }
+
+        function logout() {
+            currentUser = null;
+            bookings = [];
+            completedWorkouts = [];
+            welcomeDismissed = false;
+            localStorage.removeItem('sporthub_user');
+            renderAppState();
+            showToast('Ви вийшли з облікового запису');
+        }
+
+        function getWorkoutCountsBySport() {
+            const counts = {};
+            completedWorkouts.forEach(item => {
+                const name = typeof item === 'string' ? item : item.sport;
+                if (name) counts[name] = (counts[name] || 0) + 1;
+            });
+            bookings.forEach(b => {
+                if (b.sport) counts[b.sport] = (counts[b.sport] || 0) + 1;
+            });
+            return counts;
+        }
+
+        function logCompletedWorkout() {
+            if (!currentUser) return;
+            const sportName = selectedSport?.name || bookings[0]?.sport || sportsData[0].name;
+            completedWorkouts.unshift({ id: Date.now(), sport: sportName });
+            saveUserPerks();
+            renderPersonalCabinet();
+            showToast(`Зараховано тренування (${currentUser.name}): ${sportName}`);
+        }
+
+        function resetWorkoutsToZero() {
+            if (!currentUser) return;
+            completedWorkouts = [];
+            bookings = [];
+            saveUserPerks();
+            updateBadge();
+            renderPersonalCabinet();
+            renderBookings();
+            showToast(`Підрахунок тренувань для ${currentUser.name} скинуто до 0`);
+        }
+
+        function renderPersonalCabinet() {
+            const counts = getWorkoutCountsBySport();
+            const entries = Object.entries(counts);
+            const totalCount = entries.reduce((sum, [, n]) => sum + n, 0);
+            const remainder = totalCount % 10;
+            const isTenthDiscount = totalCount > 0 && remainder === 0;
+            const workoutsInCycle = remainder === 0 && totalCount > 0 ? 9 : remainder;
+            const remainingToDiscount = isTenthDiscount ? 0 : Math.max(0, 10 - (totalCount % 10));
+
+            document.getElementById('cabinet-total-workouts').textContent = `${totalCount} тренувань`;
+            document.getElementById('cabinet-cycle-label').textContent = isTenthDiscount ? '10-те • -15%' : `${workoutsInCycle} / 9`;
+            document.getElementById('cabinet-progress-bar').style.width = `${Math.min(100, (workoutsInCycle / 9) * 100)}%`;
+
+            document.getElementById('cabinet-bonus-status').textContent = isTenthDiscount
+                ? 'Вітаємо! На 10-те тренування діє знижка 15%'
+                : `До 10-го тренування зі знижкою 15%: ще ${remainingToDiscount}`;
+
+            const favEl = document.getElementById('cabinet-favorite-sport');
+            const favMetaEl = document.getElementById('cabinet-favorite-meta');
+
+            if (entries.length === 0) {
+                favEl.textContent = 'Ще не визначено';
+                favMetaEl.textContent = 'Запишіться на тренування, щоб визначити найчастіший спорт';
+                return;
+            }
+
+            entries.sort((a, b) => b[1] - a[1]);
+            const [favSport, favCount] = entries[0];
+            favEl.textContent = favSport;
+            favMetaEl.textContent = `Найчастіший вид спорту (${favCount} занять)`;
+        }
+
+        function renderAppState() {
+            const gate = document.getElementById('gate-screen');
+            const header = document.getElementById('app-header');
+            const main = document.getElementById('main-container');
+            const welcomeBanner = document.getElementById('welcome-banner');
+            const welcomeGreeting = document.getElementById('welcome-greeting');
+
+            if (!currentUser) {
+                gate.classList.remove('hidden');
+                header.classList.add('hidden');
+                main.classList.add('hidden');
+                return;
+            }
+
+            gate.classList.add('hidden');
+            header.classList.remove('hidden');
+            main.classList.remove('hidden');
+
+            welcomeGreeting.textContent = `Раді бачити тебе, ${currentUser.name}!`;
+            welcomeBanner.classList.toggle('hidden', welcomeDismissed);
+
+            const headerArea = document.getElementById('auth-header-area');
+            headerArea.innerHTML = `
+                <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-full pl-3 pr-1.5 py-1">
+                    <span class="text-xs font-bold text-slate-200 truncate" style="max-width: 140px;">${currentUser.name}</span>
+                    <button onclick="logout()" title="Вийти" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-red-500 text-slate-200 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                    </button>
+                </div>
+            `;
+
+            updateBadge();
+            renderPersonalCabinet();
             renderCategories();
             renderSports();
-            updateBadge();
-            
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('booking-date').min = today;
-            document.getElementById('booking-date').value = today;
-
-            const searchInput = document.getElementById('search-input');
-            const clearSearch = document.getElementById('clear-search');
-
-            searchInput.addEventListener('input', (e) => {
-                const val = e.target.value.trim();
-                clearSearch.classList.toggle('hidden', val === '');
-                renderSports();
-            });
-
-            clearSearch.addEventListener('click', () => {
-                searchInput.value = '';
-                clearSearch.classList.add('hidden');
-                renderSports();
-            });
-
-            document.querySelectorAll('.duration-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    document.querySelectorAll('.duration-btn').forEach(b => {
-                        b.classList.remove('border-blue-500', 'bg-blue-950/60', 'text-blue-300');
-                        b.classList.add('border-slate-700', 'bg-slate-800', 'text-slate-300');
-                    });
-                    const target = e.currentTarget;
-                    target.classList.remove('border-slate-700', 'bg-slate-800', 'text-slate-300');
-                    target.classList.add('border-blue-500', 'bg-blue-950/60', 'text-blue-300');
-                    selectedHours = parseInt(target.dataset.hours);
-                    updateTotalPrice();
-                });
-            });
-        });
-
-        function switchTab(tab) {
-            const catalog = document.getElementById('view-catalog');
-            const bookingsView = document.getElementById('view-bookings');
-            if (tab === 'catalog') {
-                catalog.classList.remove('hidden');
-                bookingsView.classList.add('hidden');
-            } else {
-                catalog.classList.add('hidden');
-                bookingsView.classList.remove('hidden');
-                renderBookings();
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderBookings();
         }
 
         function renderCategories() {
             const categories = ['Всі', ...new Set(sportsData.map(s => s.category))];
             const container = document.getElementById('categories-container');
             container.innerHTML = categories.map(cat => `
-                <button onclick="setCategory('${cat}')" 
-                    class="px-5 py-2.5 rounded-2xl font-bold text-sm transition-all ${selectedCategory === cat ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30' : 'bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-700'}">
+                <button onclick="selectCategory('${cat}')"
+                    class="px-4 py-2 rounded-full text-xs font-bold transition-all ${selectedCategory === cat
+                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30 border border-blue-500'
+                        : 'bg-slate-900/80 text-slate-300 border border-slate-700 hover:bg-slate-800'}">
                     ${cat}
                 </button>
             `).join('');
         }
 
-        function setCategory(cat) {
+        function selectCategory(cat) {
             selectedCategory = cat;
             renderCategories();
             renderSports();
         }
 
         function renderSports() {
-            const query = document.getElementById('search-input').value.toLowerCase();
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search');
+            clearBtn.classList.toggle('hidden', !query);
+
             const filtered = sportsData.filter(sport => {
                 const matchesCat = selectedCategory === 'Всі' || sport.category === selectedCategory;
-                const matchesSearch = sport.name.toLowerCase().includes(query);
-                return matchesCat && matchesSearch;
+                const matchesQuery = sport.name.toLowerCase().includes(query) || sport.category.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
             });
 
+            document.getElementById('results-count').textContent = `Знайдено дисциплін: ${filtered.length}`;
             const grid = document.getElementById('sports-grid');
             const noResults = document.getElementById('no-results');
-            const resultsCount = document.getElementById('results-count');
-
-            resultsCount.textContent = `Знайдено дисциплін: ${filtered.length}`;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -413,78 +1186,81 @@
 
             noResults.classList.add('hidden');
             grid.innerHTML = filtered.map(sport => `
-                <div onclick="openModal('${sport.name}')" class="group bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-3xl overflow-hidden shadow-sm card-hover cursor-pointer flex flex-col w-full">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="${sport.img}" alt="${sport.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute top-3 left-3 bg-slate-900/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-blue-400 border border-slate-700 shadow-sm">
+                <div class="sport-card card-hover">
+                    <div class="sport-card-img-wrap">
+                        <img src="${sport.img}" alt="${sport.name}" loading="lazy"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/60a5fa?text=' + encodeURIComponent('${sport.name}');">
+                        <span style="position:absolute; top:12px; left:12px;" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/90 text-blue-400 border border-slate-700">
                             ${sport.category}
-                        </div>
+                        </span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between text-center">
-                        <h3 class="font-extrabold text-lg text-white group-hover:text-blue-400 transition-colors">${sport.name}</h3>
-                        <div class="mt-4 flex items-center justify-between text-xs font-bold text-slate-400">
-                            <span class="flex items-center gap-1"><i class="fa-solid fa-location-dot text-red-500"></i> м. Рівне</span>
-                            <span class="text-blue-400 bg-blue-950/60 px-2.5 py-1 rounded-lg border border-blue-900/50">Записатись &rarr;</span>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">${sport.name}</h3>
+                            <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-blue-400"></i>
+                                <span>м. Рівне • Локації та тренери</span>
+                            </p>
                         </div>
+                        <button onclick="openBookingModal('${sport.name.replace(/'/g, "\\'")}')"
+                            class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-500/30 transition-all">
+                            <span>Записатись</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
                     </div>
                 </div>
             `).join('');
         }
 
-        function openModal(sportName) {
-            currentSport = sportsData.find(s => s.name === sportName);
-            if (!currentSport) return;
+        function getCoachesForSport(sportName) {
+            if (sportName === 'Настільний теніс') {
+                return [
+                    {
+                        name: 'Ірина Ковальчук',
+                        exp: '7 років досвіду',
+                        rating: '5.0',
+                        price: 400,
+                        location: 'Рівненський обласний науковий ліцей',
+                        address: 'м. Рівне, вул. Вадима Богомола, 38'
+                    },
+                    ...coachesPool.slice(0, 3).map((coach, idx) => {
+                        const loc = rivneLocations[idx % 4];
+                        return { ...coach, location: loc.name, address: loc.address };
+                    })
+                ];
+            }
 
-            document.getElementById('modal-sport-img').src = currentSport.img;
-            document.getElementById('modal-category').textContent = currentSport.category;
-            document.getElementById('modal-title').textContent = currentSport.name;
+            return coachesPool.map((coach, idx) => {
+                const loc = rivneLocations[(sportName.length + idx) % 4];
+                return { ...coach, location: loc.name, address: loc.address };
+            });
+        }
 
-            const coachesContainer = document.getElementById('coaches-list');
-            coachesContainer.innerHTML = mockCoaches.map((coach, idx) => `
-                <div class="coach-container p-4 rounded-2xl border-2 ${idx === 0 ? 'border-blue-500 bg-blue-950/40' : 'border-slate-800 bg-slate-900'} transition-all space-y-3">
-                    <div onclick="selectCoach(${coach.id})" id="coach-card-${coach.id}" class="cursor-pointer flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-blue-950 border border-blue-800 flex items-center justify-center font-bold text-blue-400">
-                                ${coach.name.charAt(0)}
-                            </div>
-                            <div class="text-left">
-                                <h4 class="font-bold text-sm text-white">${coach.name}</h4>
-                                <p class="text-xs text-slate-400">${coach.exp}</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="block font-black text-sm text-blue-400">${coach.price} грн/год</span>
-                            <span class="text-[11px] font-bold text-amber-400"><i class="fa-solid fa-star"></i> ${coach.rating}</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Клікабельний блок локації: веде на Google Maps для прокладання маршруту -->
-                    <a href="${coach.mapUrl}" target="_blank" class="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 flex items-center gap-3 hover:border-blue-500 transition-all cursor-pointer group/loc block">
-                        <div class="w-8 h-8 rounded-lg bg-blue-900/30 text-blue-400 flex items-center justify-center shrink-0 group-hover/loc:bg-blue-600 group-hover/loc:text-white transition-colors">
-                            <i class="fa-solid fa-location-dot text-sm"></i>
-                        </div>
-                        <div class="text-left overflow-hidden flex-grow">
-                            <div class="flex items-center gap-1.5">
-                                <p class="text-xs font-bold text-slate-200 truncate group-hover/loc:text-blue-400 transition-colors">${coach.location}</p>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover/loc:text-blue-400"></i>
-                            </div>
-                            <p class="text-[11px] text-slate-400 truncate">${coach.address}</p>
-                        </div>
-                    </a>
-                </div>
-            `).join('');
+        function openBookingModal(sportName) {
+            selectedSport = sportsData.find(s => s.name === sportName);
+            if (!selectedSport) return;
 
-            selectedCoach = mockCoaches[0];
+            selectedCoachIndex = 0;
             selectedHours = 1;
+
+            document.getElementById('modal-sport-img').src = selectedSport.img;
+            document.getElementById('modal-category').textContent = selectedSport.category;
+            document.getElementById('modal-title').textContent = selectedSport.name;
+
+            const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+            document.getElementById('booking-date').value = tomorrow;
+
+            renderModalCoaches();
+            updateDurationButtons();
             updateTotalPrice();
 
             const overlay = document.getElementById('modal-overlay');
             const content = document.getElementById('modal-content');
             overlay.classList.remove('hidden');
-            setTimeout(() => {
+            requestAnimationFrame(() => {
                 overlay.classList.remove('opacity-0');
                 content.classList.remove('translate-y-full', 'sm:translate-y-8', 'opacity-0');
-            }, 10);
+            });
         }
 
         function closeModal() {
@@ -492,137 +1268,153 @@
             const content = document.getElementById('modal-content');
             overlay.classList.add('opacity-0');
             content.classList.add('translate-y-full', 'sm:translate-y-8', 'opacity-0');
-            setTimeout(() => {
-                overlay.classList.add('hidden');
-            }, 300);
+            setTimeout(() => overlay.classList.add('hidden'), 250);
         }
 
-        function selectCoach(id) {
-            selectedCoach = mockCoaches.find(c => c.id === id);
-            document.querySelectorAll('.coach-container').forEach((cont, idx) => {
-                const coachObj = mockCoaches[idx];
-                if(coachObj.id === id) {
-                    cont.classList.remove('border-slate-800', 'bg-slate-900');
-                    cont.classList.add('border-blue-500', 'bg-blue-950/40');
-                } else {
-                    cont.classList.remove('border-blue-500', 'bg-blue-950/40');
-                    cont.classList.add('border-slate-800', 'bg-slate-900');
-                }
-            });
+        function renderModalCoaches() {
+            const coaches = getCoachesForSport(selectedSport.name);
+            const list = document.getElementById('coaches-list');
+            list.innerHTML = coaches.map((c, idx) => {
+                const active = idx === selectedCoachIndex;
+                const mapQuery = encodeURIComponent(`${c.location}, ${c.address}`);
+                return `
+                    <div onclick="selectCoach(${idx})" class="p-3.5 rounded-2xl border cursor-pointer transition-all ${active ? 'border-blue-500 bg-blue-950/60' : 'border-slate-700 bg-slate-800'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-sm text-white">${c.name}</div>
+                                <div class="text-xs text-slate-400">${c.exp} • ⭐ ${c.rating}</div>
+                            </div>
+                            <div class="text-sm font-extrabold text-blue-400">${c.price} грн/год</div>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" onclick="event.stopPropagation()"
+                            class="mt-2 inline-flex items-center gap-1.5 text-xs text-blue-300 hover:underline">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>${c.location} (${c.address})</span>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectCoach(idx) {
+            selectedCoachIndex = idx;
+            renderModalCoaches();
             updateTotalPrice();
         }
 
+        function updateDurationButtons() {
+            document.querySelectorAll('.duration-btn').forEach(btn => {
+                const hrs = Number(btn.dataset.hours);
+                if (hrs === selectedHours) {
+                    btn.className = 'duration-btn flex-1 py-3 rounded-xl border-2 border-blue-500 bg-blue-950/60 text-blue-300 font-bold text-sm transition-all text-center';
+                } else {
+                    btn.className = 'duration-btn flex-1 py-3 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 font-bold text-sm hover:bg-slate-700 transition-all text-center';
+                }
+            });
+        }
+
         function updateTotalPrice() {
-            const total = selectedCoach.price * selectedHours;
-            document.getElementById('total-price').textContent = `${total} грн`;
+            if (!selectedSport) return;
+            const coach = getCoachesForSport(selectedSport.name)[selectedCoachIndex];
+            document.getElementById('total-price').textContent = `${coach.price * selectedHours} грн`;
         }
 
         function submitBooking() {
+            if (!currentUser) return;
             const date = document.getElementById('booking-date').value;
             const time = document.getElementById('booking-time').value;
-
             if (!date || !time) {
-                showToast('Будь ласка, оберіть дату та час', 'error');
+                showToast('Оберіть дату та час тренування');
                 return;
             }
-
-            const newBooking = {
+            const coach = getCoachesForSport(selectedSport.name)[selectedCoachIndex];
+            bookings.unshift({
                 id: Date.now(),
-                sport: currentSport.name,
-                category: currentSport.category,
-                img: currentSport.img,
-                coachName: selectedCoach.name,
-                location: selectedCoach.location,
-                address: selectedCoach.address,
-                mapUrl: selectedCoach.mapUrl,
+                sport: selectedSport.name,
+                category: selectedSport.category,
+                coach: coach.name,
+                location: coach.location,
+                address: coach.address,
                 hours: selectedHours,
-                date: date,
-                time: time,
-                totalPrice: selectedCoach.price * selectedHours
-            };
-
-            bookings.unshift(newBooking);
-            localStorage.setItem('sportConnect_bookings_rivne_maps', JSON.stringify(bookings));
+                date,
+                time,
+                total: coach.price * selectedHours
+            });
+            saveUserPerks();
             updateBadge();
-            closeModal();
-            showToast('Успішно записано на тренування у м. Рівне!', 'success');
-        }
-
-        function renderBookings() {
-            const list = document.getElementById('bookings-list');
-            const noBookings = document.getElementById('no-bookings');
-
-            if (bookings.length === 0) {
-                list.innerHTML = '';
-                noBookings.classList.remove('hidden');
-                return;
-            }
-
-            noBookings.classList.add('hidden');
-            list.innerHTML = bookings.map(b => `
-                <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-3xl p-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
-                    <div class="flex items-center gap-4 w-full sm:w-auto">
-                        <img src="${b.img}" alt="${b.sport}" class="w-16 h-16 rounded-2xl object-cover shrink-0 border border-slate-700">
-                        <div>
-                            <span class="text-xs font-bold text-blue-400 bg-blue-950/80 px-2.5 py-0.5 rounded-md">${b.category}</span>
-                            <h3 class="text-lg font-extrabold text-white mt-1">${b.sport}</h3>
-                            <p class="text-xs text-slate-400"><i class="fa-solid fa-user-tie text-blue-400 mr-1"></i> Тренер: <span class="text-slate-200 font-semibold">${b.coachName}</span></p>
-                            
-                            <!-- Клікабельна адреса з переходом у карти -->
-                            <a href="${b.mapUrl}" target="_blank" class="text-xs text-slate-400 mt-1 flex items-center gap-1.5 hover:text-blue-400 transition-colors group inline-flex">
-                                <i class="fa-solid fa-location-dot text-red-500"></i> 
-                                <span class="underline decoration-slate-600 group-hover:decoration-blue-400">${b.location}, ${b.address}</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-blue-400"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 border-t sm:border-t-0 pt-4 sm:pt-0 border-slate-800">
-                        <div class="text-left sm:text-right">
-                            <span class="text-xs text-slate-400 block">${b.date} о ${b.time} (${b.hours} год)</span>
-                            <span class="text-base font-extrabold text-blue-400">${b.totalPrice} грн</span>
-                        </div>
-                        <button onclick="cancelBooking(${b.id})" class="w-10 h-10 rounded-xl bg-red-950/50 hover:bg-red-900/80 border border-red-900/50 text-red-400 flex items-center justify-center transition-colors shadow-sm" title="Скасувати запис">
-                            <i class="fa-solid fa-trash-can text-sm"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function cancelBooking(id) {
-            bookings = bookings.filter(b => b.id !== id);
-            localStorage.setItem('sportConnect_bookings_rivne_maps', JSON.stringify(bookings));
-            updateBadge();
+            renderPersonalCabinet();
             renderBookings();
-            showToast('Запис скасовано', 'error');
+            closeModal();
+            showToast(`Запис на «${selectedSport.name}» підтверджено!`);
+        }
+
+        function removeBooking(id) {
+            bookings = bookings.filter(b => b.id !== id);
+            saveUserPerks();
+            updateBadge();
+            renderPersonalCabinet();
+            renderBookings();
+            showToast('Запис скасовано');
         }
 
         function updateBadge() {
             const badge = document.getElementById('badge-count');
-            if (bookings.length > 0) {
-                badge.textContent = bookings.length;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
+            badge.textContent = bookings.length;
+            badge.classList.toggle('hidden', bookings.length === 0);
+        }
+
+        function renderBookings() {
+            const list = document.getElementById('bookings-list');
+            const empty = document.getElementById('no-bookings');
+            if (bookings.length === 0) {
+                list.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
             }
+            empty.classList.add('hidden');
+            list.innerHTML = bookings.map(b => {
+                const mapQuery = encodeURIComponent(`${b.location}, ${b.address}`);
+                return `
+                    <div class="w-full p-5 rounded-3xl bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold text-blue-400 uppercase">${b.category}</span>
+                            <h3 class="text-lg font-extrabold text-white">${b.sport} — ${b.coach}</h3>
+                            <p class="text-xs text-slate-300"><i class="fa-regular fa-calendar text-blue-400"></i> ${b.date} о ${b.time} (${b.hours} год)</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-blue-300 hover:underline">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>${b.location} (${b.address})</span>
+                            </a>
+                        </div>
+                        <div class="flex items-center justify-between sm:flex-col sm:items-end gap-2">
+                            <span class="text-lg font-black text-blue-400">${b.total} грн</span>
+                            <button onclick="removeBooking(${b.id})" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-red-500 text-slate-300 hover:text-white text-xs font-bold transition-colors">
+                                Скасувати
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const bgClass = type === 'success' ? 'bg-blue-600 border-blue-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-200';
-            const icon = type === 'success' ? 'fa-circle-check text-white' : 'fa-circle-info text-blue-400';
-
-            toast.className = `toast-enter px-5 py-3.5 rounded-2xl shadow-xl border flex items-center gap-3 text-sm font-bold pointer-events-auto ${bgClass}`;
-            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
-            
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease-out';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
+        function switchTab(tab) {
+            document.getElementById('view-catalog').classList.toggle('hidden', tab !== 'catalog');
+            document.getElementById('view-bookings').classList.toggle('hidden', tab !== 'bookings');
         }
+
+        document.getElementById('search-input').addEventListener('input', renderSports);
+        document.getElementById('clear-search').addEventListener('click', () => {
+            document.getElementById('search-input').value = '';
+            renderSports();
+        });
+        document.querySelectorAll('.duration-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedHours = Number(btn.dataset.hours);
+                updateDurationButtons();
+                updateTotalPrice();
+            });
+        });
+
+        renderAppState();
     </script>
 </body>
 </html>
