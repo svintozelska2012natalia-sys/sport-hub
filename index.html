@@ -51,11 +51,43 @@
         .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
         .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.4); }
 
-        @keyframes slideUp { from { transform: translate(-50%, 100%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
-        .toast-enter { animation: slideUp 0.3s ease-out forwards; }
+        @keyframes slideUp {
+            from { transform: translate(-50%, 24px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .toast-enter { animation: slideUp 0.28s ease-out forwards; }
 
-        @keyframes smsDrop { from { transform: translate(-50%, -120%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
-        .sms-banner-enter { animation: smsDrop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes smsDrop {
+            from { transform: translate(-50%, -32px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .sms-banner-enter { animation: smsDrop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        #sms-push-banner {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+            margin: 0 auto;
+        }
+
+        #toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 28rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            pointer-events: none;
+            z-index: 80;
+        }
 
         .bg-shapes {
             position: fixed;
@@ -694,8 +726,8 @@
                             class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Код доступу тренера</label>
-                        <input type="password" id="coach-login-pin" required minlength="3" placeholder="••••"
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Код доступу тренера (зареєстрований у системі)</label>
+                        <input type="password" id="coach-login-pin" required minlength="3" placeholder="Введіть код тренера"
                             class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500">
                     </div>
                     <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2">
@@ -1016,7 +1048,7 @@
         </div>
     </div>
 
-    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
     <script>
         const SLOT_UNAVAILABLE_MESSAGE = 'На жаль, місця на цей день і цю годину немає, спробуйте іншу годину';
@@ -1087,31 +1119,32 @@
         ];
 
         const coachesPool = [
-            { name: 'Олександр Мельник', exp: '9 років досвіду', rating: '4.9', price: 350 },
-            { name: 'Ірина Ковальчук', exp: '7 років досвіду', rating: '5.0', price: 400 },
-            { name: 'Дмитро Савчук', exp: '11 років досвіду', rating: '4.8', price: 320 },
-            { name: 'Анна Бойко', exp: '6 років досвіду', rating: '4.9', price: 380 },
-            { name: 'Максим Ткачук', exp: '8 років досвіду', rating: '4.9', price: 360 },
-            { name: 'Олена Шевчук', exp: '10 років досвіду', rating: '5.0', price: 420 },
-            { name: 'Андрій Кравчук', exp: '5 років досвіду', rating: '4.7', price: 300 },
-            { name: 'Наталія Марченко', exp: '12 років досвіду', rating: '5.0', price: 450 },
-            { name: 'Володимир Павленко', exp: '7 років досвіду', rating: '4.8', price: 340 },
-            { name: 'Катерина Лисенко', exp: '6 років досвіду', rating: '4.9', price: 370 },
-            { name: 'Сергій Руденко', exp: '14 років досвіду', rating: '4.9', price: 410 },
-            { name: 'Марія Бондаренко', exp: '5 років досвіду', rating: '4.8', price: 330 },
-            { name: 'Роман Мороз', exp: '9 років досвіду', rating: '4.9', price: 390 },
-            { name: 'Юлія Клименко', exp: '8 років досвіду', rating: '5.0', price: 400 },
-            { name: 'Артем Поліщук', exp: '4 роки досвіду', rating: '4.7', price: 310 },
-            { name: 'Вікторія Гаврилюк', exp: '10 років досвіду', rating: '4.9', price: 380 },
-            { name: 'Богдан Захарчук', exp: '6 років досвіду', rating: '4.8', price: 340 },
-            { name: 'Софія Остапчук', exp: '7 років досвіду', rating: '4.9', price: 360 },
-            { name: 'Євген Кузьменко', exp: '11 років досвіду', rating: '5.0', price: 430 }
+            { name: 'Ірина Ковальчук', accessCode: '2001', exp: '7 років досвіду', rating: '5.0', price: 400 },
+            { name: 'Олександр Мельник', accessCode: '2002', exp: '9 років досвіду', rating: '4.9', price: 350 },
+            { name: 'Дмитро Савчук', accessCode: '2003', exp: '11 років досвіду', rating: '4.8', price: 320 },
+            { name: 'Анна Бойко', accessCode: '2004', exp: '6 років досвіду', rating: '4.9', price: 380 },
+            { name: 'Максим Ткачук', accessCode: '2005', exp: '8 років досвіду', rating: '4.9', price: 360 },
+            { name: 'Олена Шевчук', accessCode: '2006', exp: '10 років досвіду', rating: '5.0', price: 420 },
+            { name: 'Андрій Кравчук', accessCode: '2007', exp: '5 років досвіду', rating: '4.7', price: 300 },
+            { name: 'Наталія Марченко', accessCode: '2008', exp: '12 років досвіду', rating: '5.0', price: 450 },
+            { name: 'Володимир Павленко', accessCode: '2009', exp: '7 років досвіду', rating: '4.8', price: 340 },
+            { name: 'Катерина Лисенко', accessCode: '2010', exp: '6 років досвіду', rating: '4.9', price: 370 },
+            { name: 'Сергій Руденко', accessCode: '2011', exp: '14 років досвіду', rating: '4.9', price: 410 },
+            { name: 'Марія Бондаренко', accessCode: '2012', exp: '5 років досвіду', rating: '4.8', price: 330 },
+            { name: 'Роман Мороз', accessCode: '2013', exp: '9 років досвіду', rating: '4.9', price: 390 },
+            { name: 'Юлія Клименко', accessCode: '2014', exp: '8 років досвіду', rating: '5.0', price: 400 },
+            { name: 'Артем Поліщук', accessCode: '2015', exp: '4 роки досвіду', rating: '4.7', price: 310 },
+            { name: 'Вікторія Гаврилюк', accessCode: '2016', exp: '10 років досвіду', rating: '4.9', price: 380 },
+            { name: 'Богдан Захарчук', accessCode: '2017', exp: '6 років досвіду', rating: '4.8', price: 340 },
+            { name: 'Софія Остапчук', accessCode: '2018', exp: '7 років досвіду', rating: '4.9', price: 360 },
+            { name: 'Євген Кузьменко', accessCode: '2019', exp: '11 років досвіду', rating: '5.0', price: 430 }
         ];
 
         const featuredCoaches = coachesPool.map((coach, idx) => {
             const loc = rivneLocations[idx % rivneLocations.length];
             return {
                 name: coach.name,
+                accessCode: coach.accessCode,
                 exp: coach.exp,
                 rating: coach.rating,
                 price: coach.price,
@@ -1211,8 +1244,8 @@
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'toast-enter bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2';
-            toast.innerHTML = `<i class="fa-solid fa-circle-info text-blue-400"></i><span>${message}</span>`;
+            toast.className = 'toast-enter bg-slate-800 border border-slate-700 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center justify-center gap-2 text-center mx-auto max-w-full';
+            toast.innerHTML = `<i class="fa-solid fa-circle-info text-blue-400 shrink-0"></i><span class="text-center">${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3600);
         }
@@ -1350,12 +1383,30 @@
             if (select && nameInput) nameInput.value = select.value;
         }
 
+        function findRegisteredCoach(coachName) {
+            const normalized = (coachName || '').trim().toLowerCase();
+            return coachesPool.find(c => c.name.toLowerCase() === normalized) || null;
+        }
+
         function handleCoachLogin(e) {
             e.preventDefault();
             const coachName = document.getElementById('coach-login-name').value.trim() || document.getElementById('coach-select').value;
+            const enteredCode = document.getElementById('coach-login-pin').value.trim();
+            const registeredCoach = findRegisteredCoach(coachName);
+
+            if (!registeredCoach) {
+                showToast('Тренера з таким імʼям не зареєстровано в системі');
+                return;
+            }
+
+            if (enteredCode !== registeredCoach.accessCode) {
+                showToast(`Невірний код доступу для тренера ${registeredCoach.name}`);
+                return;
+            }
+
             completeLogin({
-                name: coachName,
-                detail: `Тренер • ${coachName}`,
+                name: registeredCoach.name,
+                detail: `Тренер • ${registeredCoach.name}`,
                 provider: 'coach',
                 role: 'coach'
             });
