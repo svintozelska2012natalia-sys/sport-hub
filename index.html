@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sport Hub — Каталог Видів Спорту та Запис до Тренерів (Рівне)</title>
+    <title>SportCity — Каталог Видів Спорту та Запис до Тренерів (Рівне)</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -470,7 +470,7 @@
         <div class="shape shape-3"></div>
     </div>
 
-    <!-- Спливаюче SMS-повідомлення від Sport Hub -->
+    <!-- Спливаюче SMS-повідомлення від  -->
     <div id="sms-push-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md bg-slate-800/95 backdrop-blur-xl border border-slate-700 rounded-2xl p-4 shadow-2xl sms-banner-enter">
         <div class="flex items-start gap-3">
             <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0">
@@ -478,7 +478,7 @@
             </div>
             <div class="flex-1 text-left min-w-0">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-white truncate">SMS • Sport Hub</span>
+                    <span class="text-xs font-extrabold text-white truncate">SMS • SportCity</span>
                     <span class="text-[11px] text-slate-400 shrink-0">щойно</span>
                 </div>
                 <p id="sms-push-text" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
@@ -547,7 +547,7 @@
                 <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-blue-500/30 mb-3">
                     <i class="fa-solid fa-bolt text-2xl"></i>
                 </div>
-                <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Sport Hub Рівне</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-400">SportCity Рівне</span>
                 <h1 class="text-2xl font-extrabold text-white mt-1">Вхід або створення акаунта</h1>
                 <p class="text-xs text-slate-400 mt-1">Увійдіть як клієнт або як тренер, щоб переглядати розклад чи записуватися на тренування.</p>
             </div>
@@ -606,7 +606,7 @@
                 </form>
             </div>
 
-            <!-- 2. Номер телефону -> SMS від Sport Hub -> Ім'я, Прізвище, Вік -->
+            <!-- 2. Номер телефону -> SMS від SportCity -> Ім'я, Прізвище, Вік -->
             <div id="auth-form-phone" class="space-y-4 hidden">
                 <form id="phone-step-sms" onsubmit="verifyPhoneSms(event)" class="space-y-4">
                     <div>
@@ -749,11 +749,11 @@
                     <div class="space-y-1.5">
                         <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-400">
                             <i class="fa-solid fa-hand-sparkles"></i>
-                            <span>Вітаємо у Sport Hub Рівне</span>
+                            <span>Вітаємо у SportCity Рівне</span>
                         </span>
                         <h2 id="welcome-greeting" class="text-xl sm:text-2xl font-extrabold text-white"></h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
-                            <strong>Sport Hub</strong> — це зручний сервіс для пошуку спортивних дисциплін, вибору тренерів і бронювання тренувань на спортивних базах м. Рівне (зокрема <strong>Sport Life Рівне</strong>, <strong>спортивний зал «Авангард»</strong>, <strong>школа №26</strong>, <strong>школа №27</strong> та <strong>Рівненський обласний науковий ліцей</strong> для настільного тенісу). Коли ви відвідаєте <strong>9 тренувань з будь-якого виду спорту</strong>, на <strong>10-те тренування</strong> вас чекає <strong>знижка 15%</strong>!
+                            <strong>SportCity</strong> — це зручний сервіс для пошуку спортивних дисциплін, вибору тренерів і бронювання тренувань на спортивних базах м. Рівне (зокрема <strong>Sport Life Рівне</strong>, <strong>спортивний зал «Авангард»</strong>, <strong>школа №26</strong>, <strong>школа №27</strong> та <strong>Рівненський обласний науковий ліцей</strong> для настільного тенісу). Коли ви відвідаєте <strong>9 тренувань з будь-якого виду спорту</strong>, на <strong>10-те тренування</strong> вас чекає <strong>знижка 15%</strong>!
                         </p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0 flex-wrap">
@@ -926,7 +926,7 @@
                 <div class="space-y-1">
                     <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-400">
                         <i class="fa-solid fa-user-tie"></i>
-                        <span>Кабінет тренера • Sport Hub Рівне</span>
+                        <span>Кабінет тренера • SportCity Рівне</span>
                     </span>
                     <h1 id="coach-dashboard-title" class="text-2xl sm:text-3xl font-extrabold text-white"></h1>
                     <p id="coach-dashboard-subtitle" class="text-xs sm:text-sm text-slate-400"></p>
@@ -1451,7 +1451,7 @@
             document.getElementById('sms-hint').textContent = `Код підтвердження: ${generatedSmsCode}`;
             document.getElementById('phone-sms-submit-btn').innerHTML = '<i class="fa-solid fa-check"></i><span>Підтвердити SMS-код</span>';
 
-            document.getElementById('sms-push-text').textContent = `Ваш код для входу в Sport Hub Рівне: ${generatedSmsCode}. Нікому не повідомляйте його.`;
+            document.getElementById('sms-push-text').textContent = `Ваш код для входу в SportCity Рівне: ${generatedSmsCode}. Нікому не повідомляйте його.`;
             document.getElementById('sms-push-banner').classList.remove('hidden');
         }
 
@@ -1515,7 +1515,7 @@
             renderAppState();
             showToast(user.role === 'coach'
                 ? `Вітаємо в кабінеті тренера, ${user.name}!`
-                : `Вітаємо у Sport Hub, ${user.name}!`);
+                : `Вітаємо у SportCity, ${user.name}!`);
         }
 
         function dismissWelcomeBanner() {
@@ -2357,7 +2357,7 @@
             const icsContent = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//Sport Hub Rivne//EN',
+                'PRODID:-//SportCity Rivne//EN',
                 'BEGIN:VEVENT',
                 `UID:${b.id}@sporthub-rivne.local`,
                 `DTSTART:${startCompact}`,
