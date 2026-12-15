@@ -143,6 +143,7 @@
         .h-16 { height: 4rem; }
         .h-20 { height: 5rem; }
         .h-44 { height: 11rem; }
+        .max-w-sm { max-width: 24rem; }
         .max-w-md { max-width: 28rem; }
         .max-w-xl { max-width: 36rem; }
         .max-w-3xl { max-width: 48rem; }
@@ -222,6 +223,7 @@
         .z-40 { z-index: 40; }
         .z-50 { z-index: 50; }
         .z-\[60\] { z-index: 60; }
+        .z-\[70\] { z-index: 70; }
 
         .overflow-hidden { overflow: hidden; }
         .overflow-y-auto { overflow-y: auto; }
@@ -456,6 +458,25 @@
                         Закрити
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Власне модальне вікно підтвердження -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-[70] hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center space-y-4">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-950/80 border border-blue-800 text-blue-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3 id="confirm-modal-title" class="text-lg font-extrabold text-white">Підтвердження дії</h3>
+            <p id="confirm-modal-text" class="text-xs text-slate-300 leading-relaxed"></p>
+            <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors">
+                    Скасувати
+                </button>
+                <button type="button" id="confirm-modal-ok-btn" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
+                    Підтвердити
+                </button>
             </div>
         </div>
     </div>
@@ -704,6 +725,9 @@
                         </p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                        <button type="button" onclick="seedDemoData()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-blue-300 transition-all">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Демо-дані
+                        </button>
                         <button type="button" onclick="exportUserJson()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
                             <i class="fa-solid fa-download text-blue-400"></i> JSON
                         </button>
@@ -742,7 +766,7 @@
                             <button type="button" onclick="logCompletedWorkout()" class="text-xs font-bold text-blue-400 hover:underline">
                                 + Відмітити тренування як відвідане
                             </button>
-                            <button type="button" onclick="resetWorkoutsToZero()" class="text-xs font-bold text-slate-400 hover:text-white hover:underline">
+                            <button type="button" onclick="confirmResetWorkouts()" class="text-xs font-bold text-slate-400 hover:text-white hover:underline">
                                 Скинути до 0
                             </button>
                         </div>
@@ -839,9 +863,13 @@
                     </div>
                 </div>
 
-                <div class="mb-4 flex items-center gap-2 flex-wrap justify-center">
-                    <button type="button" onclick="exportUserJson()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
-                        <i class="fa-solid fa-file-code text-blue-400"></i> Експортувати записи (JSON)
+                <div class="mb-5 flex items-center gap-2 flex-wrap justify-center">
+                    <button type="button" onclick="setClientStatusFilter('Усі')" id="client-status-all" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Усі</button>
+                    <button type="button" onclick="setClientStatusFilter('Підтверджено')" id="client-status-confirmed" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Підтверджено</button>
+                    <button type="button" onclick="setClientStatusFilter('Проведено')" id="client-status-done" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Проведено</button>
+                    <button type="button" onclick="setClientStatusFilter('Скасовано')" id="client-status-cancelled" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Скасовано</button>
+                    <button type="button" onclick="exportUserJson()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+                        <i class="fa-solid fa-file-code text-blue-400"></i> JSON
                     </button>
                 </div>
 
@@ -851,7 +879,7 @@
                     <div class="w-20 h-20 bg-slate-800 shadow-sm rounded-full flex items-center justify-center mb-4 text-slate-400">
                         <i class="fa-regular fa-calendar-xmark text-3xl text-blue-400"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-1">У вас поки немає активних записів</h3>
+                    <h3 class="text-xl font-bold text-white mb-1">У вас поки немає записів у цьому фільтрі</h3>
                     <p class="text-slate-400 text-sm mb-6">Оберіть вид спорту в каталозі та запишіться до найкращих тренерів на спортивні бази Рівного.</p>
                     <button onclick="switchTab('catalog')" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 hover:bg-blue-700 transition-all">
                         Перейти до каталогу
@@ -871,7 +899,10 @@
                     <h1 id="coach-dashboard-title" class="text-2xl sm:text-3xl font-extrabold text-white"></h1>
                     <p id="coach-dashboard-subtitle" class="text-xs sm:text-sm text-slate-400"></p>
                 </div>
-                <div class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center gap-3 shrink-0 flex-wrap">
+                    <button type="button" onclick="seedDemoData()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-blue-300 transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Демо-дані
+                    </button>
                     <button type="button" onclick="exportUserJson()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
                         <i class="fa-solid fa-download text-blue-400"></i> JSON
                     </button>
@@ -880,6 +911,13 @@
                         <div id="coach-sessions-count" class="text-xl font-black text-blue-400">0</div>
                     </div>
                 </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="setCoachStatusFilter('Усі')" id="coach-status-all" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Усі</button>
+                <button type="button" onclick="setCoachStatusFilter('Підтверджено')" id="coach-status-confirmed" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Підтверджено</button>
+                <button type="button" onclick="setCoachStatusFilter('Проведено')" id="coach-status-done" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Проведено</button>
+                <button type="button" onclick="setCoachStatusFilter('Скасовано')" id="coach-status-cancelled" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Скасовано</button>
             </div>
 
             <div class="space-y-4" id="coach-schedule-list"></div>
@@ -892,7 +930,7 @@
         </div>
     </main>
 
-    <!-- Модалка запису до тренера -->
+    <!-- Модалка запису або перенесення тренування -->
     <div id="modal-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-300 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div id="modal-content" class="bg-slate-900 border border-slate-800 w-full max-w-xl sm:rounded-3xl rounded-t-3xl shadow-2xl transform translate-y-full sm:translate-y-8 opacity-0 transition-all duration-300 max-h-[90vh] flex flex-col text-slate-100">
 
@@ -909,10 +947,22 @@
                 </button>
             </div>
 
-            <div class="p-5 overflow-y-auto space-y-6">
-                <div>
+            <div class="p-5 overflow-y-auto space-y-5">
+                <div id="modal-coach-section">
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Оберіть тренера та натисніть на локацію для маршруту</label>
                     <div class="space-y-3" id="coaches-list"></div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Формат тренування</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="format-solo-btn" onclick="selectSessionFormat('Індивідуальне')" class="py-2.5 rounded-xl border-2 border-blue-500 bg-blue-950/60 text-blue-300 font-bold text-xs transition-all">
+                            Індивідуальне
+                        </button>
+                        <button type="button" id="format-group-btn" onclick="selectSessionFormat('Групове')" class="py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition-all">
+                            Групове (-25%)
+                        </button>
+                    </div>
                 </div>
 
                 <div>
@@ -927,13 +977,19 @@
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 text-center">Дата</label>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 text-center">Дата (пн–сб)</label>
                         <input type="date" id="booking-date" onchange="checkSlotConflictUI()" required class="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-medium text-sm text-white text-center">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 text-center">Час початку</label>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 text-center">Час (08:00–21:00)</label>
                         <input type="time" id="booking-time" value="10:00" onchange="checkSlotConflictUI()" oninput="checkSlotConflictUI()" required class="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-medium text-sm text-white text-center">
                     </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Коментар або ціль тренування (необов'язково)</label>
+                    <input type="text" id="booking-note" placeholder="Наприклад: постановка техніки, розтяжка, підготовка..."
+                        class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500">
                 </div>
 
                 <div id="slot-conflict-alert" class="hidden p-3.5 rounded-2xl bg-red-950/50 border border-red-800/80 text-xs font-bold text-red-300 text-center space-y-2">
@@ -952,7 +1008,7 @@
                     <span id="total-price" class="text-2xl font-black text-blue-400">0 грн</span>
                     <span id="original-price-strike" class="hidden text-xs text-slate-500 line-through ml-1"></span>
                 </div>
-                <button type="button" onclick="submitBooking()" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 hover:bg-blue-700 transition-all flex items-center gap-2">
+                <button type="button" id="modal-confirm-btn" onclick="submitBooking()" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 hover:bg-blue-700 transition-all flex items-center gap-2">
                     <i class="fa-solid fa-check"></i>
                     <span>Підтвердити запис</span>
                 </button>
@@ -964,6 +1020,8 @@
 
     <script>
         const SLOT_UNAVAILABLE_MESSAGE = 'На жаль, місця на цей день і цю годину немає, спробуйте іншу годину';
+        const WORK_START_HOUR = 8;
+        const WORK_END_HOUR = 21;
 
         const sportsData = [
             { name: 'Футбол', category: 'Командні', img: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=600&q=80' },
@@ -1071,13 +1129,36 @@
         let selectedCategory = 'Всі';
         let selectedLocation = 'Всі';
         let favoritesOnly = false;
+        let clientStatusFilter = 'Усі';
+        let coachStatusFilter = 'Усі';
         let accountMode = 'login';
         let generatedSmsCode = '';
         let verifiedPhoneNumber = '';
         let selectedSport = null;
         let selectedCoachIndex = 0;
         let selectedHours = 1;
+        let selectedFormat = 'Індивідуальне';
+        let reschedulingBookingId = null;
         let welcomeDismissed = false;
+        let pendingConfirmAction = null;
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-text').textContent = message;
+            pendingConfirmAction = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            pendingConfirmAction = null;
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        document.getElementById('confirm-modal-ok-btn').addEventListener('click', () => {
+            const fn = pendingConfirmAction;
+            closeConfirmModal();
+            if (typeof fn === 'function') fn();
+        });
 
         function getLocationInfo(locationName) {
             return rivneLocations.find(l => l.name === locationName) || rivneLocations[0];
@@ -1134,6 +1215,78 @@
             toast.innerHTML = `<i class="fa-solid fa-circle-info text-blue-400"></i><span>${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3600);
+        }
+
+        function seedDemoData() {
+            const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+            const dayAfter = new Date(Date.now() + 172800000).toISOString().split('T')[0];
+
+            const sampleClientBookings = [
+                {
+                    id: Date.now() + 1,
+                    sport: 'Настільний теніс',
+                    category: 'Ракеткові',
+                    coach: 'Ірина Ковальчук',
+                    location: 'Рівненський обласний науковий ліцей',
+                    address: 'м. Рівне, вул. Вадима Богомола, 38',
+                    commute: '9 хв авто / 18 хв пішки від центру',
+                    hours: 1,
+                    format: 'Індивідуальне',
+                    note: 'Постановка подачі та робота ніг',
+                    date: tomorrow,
+                    time: '10:00',
+                    total: 400,
+                    discountApplied: false,
+                    status: 'Підтверджено'
+                },
+                {
+                    id: Date.now() + 2,
+                    sport: 'Футбол',
+                    category: 'Командні',
+                    coach: 'Олександр Мельник',
+                    location: 'Спортивний зал «Авангард»',
+                    address: 'м. Рівне, вул. Замкова, 34',
+                    commute: '7 хв авто / 15 хв пішки від центру',
+                    hours: 2,
+                    format: 'Групове',
+                    note: 'Ігрова практика',
+                    date: dayAfter,
+                    time: '16:00',
+                    total: 525,
+                    discountApplied: false,
+                    status: 'Підтверджено'
+                }
+            ];
+
+            if (currentUser && currentUser.role === 'coach') {
+                const key = 'demo_client_key';
+                const others = allGlobalBookings.filter(b => b.clientKey !== key);
+                const seededForCoach = sampleClientBookings.map(b => ({
+                    ...b,
+                    coach: currentUser.name,
+                    clientKey: key,
+                    clientName: 'Наталя Ковальчук'
+                }));
+                allGlobalBookings = [...seededForCoach, ...others];
+                localStorage.setItem('sporthub_all_bookings', JSON.stringify(allGlobalBookings));
+                renderCoachDashboard();
+                showToast('Додано демо-тренування в розклад тренера');
+                return;
+            }
+
+            bookings = sampleClientBookings;
+            completedWorkouts = Array.from({ length: 7 }, (_, i) => ({
+                id: Date.now() + 10 + i,
+                sport: i % 2 === 0 ? 'Настільний теніс' : 'Художня гімнастика'
+            }));
+            favoriteSports = ['Настільний теніс', 'Художня гімнастика', 'Футбол'];
+            saveUserPerks();
+            updateBadge();
+            updateFavoritesButton();
+            renderPersonalCabinet();
+            renderSports();
+            renderBookings();
+            showToast('Завантажено демо-дані (наступний запис буде 10-м зі знижкою 15%!)');
         }
 
         function toggleFavoriteSport(sportName) {
@@ -1351,6 +1504,10 @@
         }
 
         function willNextBookingGetDiscount() {
+            if (reschedulingBookingId) {
+                const existing = bookings.find(b => b.id === reschedulingBookingId);
+                return Boolean(existing?.discountApplied);
+            }
             const nextWorkoutNumber = getTotalWorkoutsCount() + 1;
             return nextWorkoutNumber % 10 === 0;
         }
@@ -1364,16 +1521,22 @@
             showToast(`Зараховано тренування (${currentUser.name}): ${sportName}`);
         }
 
-        function resetWorkoutsToZero() {
+        function confirmResetWorkouts() {
             if (!currentUser) return;
-            completedWorkouts = [];
-            bookings = [];
-            saveUserPerks();
-            updateBadge();
-            renderPersonalCabinet();
-            renderBookings();
-            renderCoachDashboard();
-            showToast(`Підрахунок тренувань для ${currentUser.name} скинуто до 0`);
+            openConfirmModal(
+                'Скинути лічильник тренувань?',
+                'Усі збережені тренування та записи поточного профілю будуть очищені.',
+                () => {
+                    completedWorkouts = [];
+                    bookings = [];
+                    saveUserPerks();
+                    updateBadge();
+                    renderPersonalCabinet();
+                    renderBookings();
+                    renderCoachDashboard();
+                    showToast(`Підрахунок тренувань для ${currentUser.name} скинуто до 0`);
+                }
+            );
         }
 
         function renderPersonalCabinet() {
@@ -1491,12 +1654,40 @@
             return formatHoursToTime(start + hours);
         }
 
+        function isPastDateTime(dateStr, timeStr) {
+            if (!dateStr) return false;
+            const todayStr = new Date().toISOString().split('T')[0];
+            if (dateStr < todayStr) return true;
+            if (dateStr === todayStr && timeStr) {
+                const now = new Date();
+                const nowHours = now.getHours() + now.getMinutes() / 60;
+                const slotHours = parseTimeToHours(timeStr);
+                if (slotHours !== null && slotHours < nowHours) return true;
+            }
+            return false;
+        }
+
+        function isOutsideWorkingSchedule(dateStr, timeStr, hours) {
+            if (dateStr) {
+                const day = new Date(`${dateStr}T00:00:00`).getDay();
+                if (day === 0) return 'Тренери працюють пн–сб. Оберіть інший день.';
+            }
+            const start = parseTimeToHours(timeStr);
+            if (start !== null) {
+                if (start < WORK_START_HOUR || start + hours > WORK_END_HOUR) {
+                    return `Робочі години тренерів: ${String(WORK_START_HOUR).padStart(2, '0')}:00–${String(WORK_END_HOUR).padStart(2, '0')}:00.`;
+                }
+            }
+            return '';
+        }
+
         function hasBookingConflict(coachName, locationName, dateStr, timeStr, hours) {
             const newStart = parseTimeToHours(timeStr);
             if (!dateStr || newStart === null) return false;
             const newEnd = newStart + hours;
 
             return allGlobalBookings.some(b => {
+                if (reschedulingBookingId && b.id === reschedulingBookingId) return false;
                 if (b.status === 'Скасовано' || b.date !== dateStr) return false;
                 const sameCoachOrLocation = (b.coach === coachName) || (b.location && locationName && b.location === locationName);
                 if (!sameCoachOrLocation) return false;
@@ -1510,9 +1701,9 @@
         function getSuggestedFreeSlots(coachName, locationName, dateStr, hours) {
             if (!dateStr) return [];
             const suggestions = [];
-            for (let h = 8; h <= 20; h += 1) {
+            for (let h = WORK_START_HOUR; h <= WORK_END_HOUR - hours; h += 1) {
                 const candidate = formatHoursToTime(h);
-                if (!hasBookingConflict(coachName, locationName, dateStr, candidate, hours)) {
+                if (!isPastDateTime(dateStr, candidate) && !hasBookingConflict(coachName, locationName, dateStr, candidate, hours)) {
                     suggestions.push(candidate);
                 }
                 if (suggestions.length >= 3) break;
@@ -1539,11 +1730,21 @@
             const coach = coaches[selectedCoachIndex] || coaches[0];
             const date = document.getElementById('booking-date').value;
             const time = document.getElementById('booking-time').value;
+
+            const pastWarning = isPastDateTime(date, time) ? 'Неможливо обрати минулу дату або час.' : '';
+            const scheduleWarning = isOutsideWorkingSchedule(date, time, selectedHours);
             const conflict = hasBookingConflict(coach.name, coach.location, date, time, selectedHours);
 
-            if (msgEl) msgEl.textContent = SLOT_UNAVAILABLE_MESSAGE;
+            const hasIssue = Boolean(pastWarning || scheduleWarning || conflict);
+
+            if (msgEl) {
+                if (pastWarning) msgEl.textContent = pastWarning;
+                else if (scheduleWarning) msgEl.textContent = scheduleWarning;
+                else msgEl.textContent = SLOT_UNAVAILABLE_MESSAGE;
+            }
+
             if (slotsWrap) {
-                if (conflict) {
+                if (conflict || scheduleWarning) {
                     const freeSlots = getSuggestedFreeSlots(coach.name, coach.location, date, selectedHours);
                     slotsWrap.innerHTML = freeSlots.length > 0
                         ? `<span class="text-slate-300 font-semibold">Вільні години:</span>` + freeSlots.map(s => `
@@ -1557,13 +1758,51 @@
                 }
             }
 
-            alertEl.classList.toggle('hidden', !conflict);
+            alertEl.classList.toggle('hidden', !hasIssue);
+        }
+
+        function setClientStatusFilter(status) {
+            clientStatusFilter = status;
+            const map = {
+                'Усі': 'client-status-all',
+                'Підтверджено': 'client-status-confirmed',
+                'Проведено': 'client-status-done',
+                'Скасовано': 'client-status-cancelled'
+            };
+            Object.entries(map).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = k === status
+                    ? 'px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold';
+            });
+            renderBookings();
+        }
+
+        function setCoachStatusFilter(status) {
+            coachStatusFilter = status;
+            const map = {
+                'Усі': 'coach-status-all',
+                'Підтверджено': 'coach-status-confirmed',
+                'Проведено': 'coach-status-done',
+                'Скасовано': 'coach-status-cancelled'
+            };
+            Object.entries(map).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = k === status
+                    ? 'px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold';
+            });
+            renderCoachDashboard();
         }
 
         function updateCoachSessionStatus(bookingId, clientKey, newStatus) {
+            let targetBooking = null;
             allGlobalBookings = allGlobalBookings.map(b => {
                 if (b.id === bookingId && (!clientKey || b.clientKey === clientKey)) {
-                    return { ...b, status: newStatus };
+                    targetBooking = { ...b, status: newStatus };
+                    return targetBooking;
                 }
                 return b;
             });
@@ -1574,6 +1813,15 @@
                 saveUserPerks();
             }
 
+            if (newStatus === 'Проведено' && targetBooking && currentUser?.role === 'coach') {
+                const clientStorageKey = `sporthub_completed_workouts_${targetBooking.clientKey || 'guest'}`;
+                const existing = JSON.parse(localStorage.getItem(clientStorageKey) || '[]');
+                if (!existing.some(w => w.bookingId === bookingId)) {
+                    existing.unshift({ id: Date.now(), bookingId, sport: targetBooking.sport });
+                    localStorage.setItem(clientStorageKey, JSON.stringify(existing));
+                }
+            }
+
             renderCoachDashboard();
             showToast(`Статус тренування змінено на «${newStatus}»`);
         }
@@ -1582,9 +1830,13 @@
             if (!currentUser || currentUser.role !== 'coach') return;
             const coachName = currentUser.name;
             const coachInfo = featuredCoaches.find(c => c.name.toLowerCase() === coachName.toLowerCase());
-            const coachSessions = allGlobalBookings
+            const allCoachSessions = allGlobalBookings
                 .filter(b => b.coach && b.coach.toLowerCase() === coachName.toLowerCase())
                 .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+            const coachSessions = coachStatusFilter === 'Усі'
+                ? allCoachSessions
+                : allCoachSessions.filter(s => (s.status || 'Підтверджено') === coachStatusFilter);
 
             document.getElementById('coach-dashboard-title').textContent = `Розклад тренувань: ${coachName}`;
             document.getElementById('coach-dashboard-subtitle').textContent = coachInfo
@@ -1616,12 +1868,13 @@
                     <div class="w-full p-5 rounded-3xl bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="space-y-1.5">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="text-xs font-bold text-blue-400 uppercase">Тренування • ${s.hours} год</span>
+                                <span class="text-xs font-bold text-blue-400 uppercase">${s.format || 'Індивідуальне'} • ${s.hours} год</span>
                                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg border ${statusClass}">${status}</span>
                                 ${s.discountApplied ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-950/60 text-emerald-300 border border-emerald-800/70">-15%</span>' : ''}
                             </div>
                             <h3 class="text-lg font-extrabold text-white">Дата: ${s.date} • Година: ${s.time}${endTime ? `–${endTime}` : ''}</h3>
                             <p class="text-xs text-slate-300"><i class="fa-regular fa-user text-blue-400"></i> Учасник: <strong>${s.clientName || 'Клієнт'}</strong></p>
+                            ${s.note ? `<p class="text-xs text-slate-400"><i class="fa-regular fa-comment text-blue-400"></i> Ціль/коментар: ${s.note}</p>` : ''}
                             <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-blue-300 hover:underline">
                                 <i class="fa-solid fa-location-dot"></i>
                                 <span>Де: ${s.location} (${s.address})</span>
@@ -1790,15 +2043,30 @@
             });
         }
 
-        function openBookingModal(sportName, coachName = null) {
-            selectedSport = sportsData.find(s => s.name === sportName);
-            if (!selectedSport) return;
+        function selectSessionFormat(fmt) {
+            selectedFormat = fmt;
+            const soloBtn = document.getElementById('format-solo-btn');
+            const groupBtn = document.getElementById('format-group-btn');
+            if (fmt === 'Індивідуальне') {
+                soloBtn.className = 'py-2.5 rounded-xl border-2 border-blue-500 bg-blue-950/60 text-blue-300 font-bold text-xs transition-all';
+                groupBtn.className = 'py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition-all';
+            } else {
+                groupBtn.className = 'py-2.5 rounded-xl border-2 border-blue-500 bg-blue-950/60 text-blue-300 font-bold text-xs transition-all';
+                soloBtn.className = 'py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition-all';
+            }
+            updateTotalPrice();
+        }
+
+        function openBookingModal(sportName, coachName = null, existingBooking = null) {
+            selectedSport = sportsData.find(s => s.name === sportName) || sportsData[0];
+            reschedulingBookingId = existingBooking ? existingBooking.id : null;
 
             let coaches = getCoachesForSport(selectedSport.name);
-            let matchedIndex = coachName ? coaches.findIndex(c => c.name === coachName) : -1;
+            const targetCoachName = existingBooking ? existingBooking.coach : coachName;
+            let matchedIndex = targetCoachName ? coaches.findIndex(c => c.name === targetCoachName) : -1;
 
-            if (coachName && matchedIndex === -1) {
-                const extraCoach = featuredCoaches.find(c => c.name === coachName);
+            if (targetCoachName && matchedIndex === -1) {
+                const extraCoach = featuredCoaches.find(c => c.name === targetCoachName);
                 if (extraCoach) {
                     coaches = [extraCoach, ...coaches];
                     matchedIndex = 0;
@@ -1806,16 +2074,24 @@
             }
 
             selectedCoachIndex = matchedIndex >= 0 ? matchedIndex : 0;
-            selectedHours = 1;
+            selectedHours = existingBooking ? (Number(existingBooking.hours) || 1) : 1;
+            selectedFormat = existingBooking?.format || 'Індивідуальне';
 
             document.getElementById('modal-sport-img').src = selectedSport.img;
-            document.getElementById('modal-category').textContent = selectedSport.category;
+            document.getElementById('modal-category').textContent = existingBooking ? 'Перенесення запису' : selectedSport.category;
             document.getElementById('modal-title').textContent = selectedSport.name;
+            document.getElementById('modal-coach-section').classList.toggle('hidden', Boolean(existingBooking));
+            document.getElementById('modal-confirm-btn').innerHTML = existingBooking
+                ? '<i class="fa-solid fa-arrows-rotate"></i><span>Зберегти новий час</span>'
+                : '<i class="fa-solid fa-check"></i><span>Підтвердити запис</span>';
 
             const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
-            document.getElementById('booking-date').value = tomorrow;
+            document.getElementById('booking-date').value = existingBooking ? existingBooking.date : tomorrow;
+            document.getElementById('booking-time').value = existingBooking ? existingBooking.time : '10:00';
+            document.getElementById('booking-note').value = existingBooking?.note || '';
 
             renderModalCoaches(coaches);
+            selectSessionFormat(selectedFormat);
             updateDurationButtons();
             updateTotalPrice(coaches);
             checkSlotConflictUI();
@@ -1830,6 +2106,7 @@
         }
 
         function closeModal() {
+            reschedulingBookingId = null;
             const overlay = document.getElementById('modal-overlay');
             const content = document.getElementById('modal-content');
             overlay.classList.add('opacity-0');
@@ -1891,13 +2168,19 @@
             });
         }
 
+        function computeBookingPrice(hourlyRate, hours, format, applyLoyaltyDiscount) {
+            const formatMultiplier = format === 'Групове' ? 0.75 : 1;
+            const baseTotal = Math.round(hourlyRate * hours * formatMultiplier);
+            const finalTotal = applyLoyaltyDiscount ? Math.round(baseTotal * 0.85) : baseTotal;
+            return { baseTotal, finalTotal };
+        }
+
         function updateTotalPrice(coachesList = null) {
             if (!selectedSport) return;
             const coaches = coachesList || getActiveModalCoaches();
             const coach = coaches[selectedCoachIndex] || coaches[0];
-            const baseTotal = coach.price * selectedHours;
             const hasDiscount = willNextBookingGetDiscount();
-            const finalTotal = hasDiscount ? Math.round(baseTotal * 0.85) : baseTotal;
+            const { baseTotal, finalTotal } = computeBookingPrice(coach.price, selectedHours, selectedFormat, hasDiscount);
 
             document.getElementById('total-price').textContent = `${finalTotal} грн`;
             const strikeEl = document.getElementById('original-price-strike');
@@ -1917,10 +2200,26 @@
             if (!currentUser) return;
             const date = document.getElementById('booking-date').value;
             const time = document.getElementById('booking-time').value;
+            const note = document.getElementById('booking-note').value.trim();
+
             if (!date || !time) {
                 showToast('Оберіть дату та час тренування');
                 return;
             }
+
+            if (isPastDateTime(date, time)) {
+                checkSlotConflictUI();
+                showToast('Неможливо записатися на минулу дату або час');
+                return;
+            }
+
+            const scheduleIssue = isOutsideWorkingSchedule(date, time, selectedHours);
+            if (scheduleIssue) {
+                checkSlotConflictUI();
+                showToast(scheduleIssue);
+                return;
+            }
+
             const coaches = getActiveModalCoaches();
             const coach = coaches[selectedCoachIndex] || coaches[0];
 
@@ -1930,9 +2229,26 @@
                 return;
             }
 
-            const baseTotal = coach.price * selectedHours;
             const hasDiscount = willNextBookingGetDiscount();
-            const finalTotal = hasDiscount ? Math.round(baseTotal * 0.85) : baseTotal;
+            const { finalTotal } = computeBookingPrice(coach.price, selectedHours, selectedFormat, hasDiscount);
+
+            if (reschedulingBookingId) {
+                bookings = bookings.map(b => b.id === reschedulingBookingId ? {
+                    ...b,
+                    date,
+                    time,
+                    hours: selectedHours,
+                    format: selectedFormat,
+                    note,
+                    total: finalTotal,
+                    status: 'Підтверджено'
+                } : b);
+                saveUserPerks();
+                renderBookings();
+                closeModal();
+                showToast('Час тренування успішно перенесено!');
+                return;
+            }
 
             bookings.unshift({
                 id: Date.now(),
@@ -1943,6 +2259,8 @@
                 address: coach.address,
                 commute: coach.commute || '',
                 hours: selectedHours,
+                format: selectedFormat,
+                note,
                 date,
                 time,
                 total: finalTotal,
@@ -1959,13 +2277,21 @@
                 : `Запис на «${selectedSport.name}» підтверджено!`);
         }
 
+        function startRescheduleBooking(bookingId) {
+            const target = bookings.find(b => b.id === bookingId);
+            if (!target) return;
+            openBookingModal(target.sport, target.coach, target);
+        }
+
         function repeatBooking(bookingId) {
             const source = bookings.find(b => b.id === bookingId);
             if (!source) return;
             openBookingModal(source.sport, source.coach);
             document.getElementById('booking-date').value = source.date;
             document.getElementById('booking-time').value = source.time;
+            document.getElementById('booking-note').value = source.note || '';
             selectedHours = Number(source.hours) || 1;
+            selectSessionFormat(source.format || 'Індивідуальне');
             updateDurationButtons();
             updateTotalPrice();
             checkSlotConflictUI();
@@ -2023,12 +2349,18 @@
         }
 
         function removeBooking(id) {
-            bookings = bookings.filter(b => b.id !== id);
-            saveUserPerks();
-            updateBadge();
-            renderPersonalCabinet();
-            renderBookings();
-            showToast('Запис скасовано');
+            openConfirmModal(
+                'Скасувати запис?',
+                'Ви впевнені, що хочете видалити це тренування зі списку записів?',
+                () => {
+                    bookings = bookings.filter(b => b.id !== id);
+                    saveUserPerks();
+                    updateBadge();
+                    renderPersonalCabinet();
+                    renderBookings();
+                    showToast('Запис скасовано');
+                }
+            );
         }
 
         function updateBadge() {
@@ -2040,13 +2372,18 @@
         function renderBookings() {
             const list = document.getElementById('bookings-list');
             const empty = document.getElementById('no-bookings');
-            if (bookings.length === 0) {
+
+            const filteredBookings = clientStatusFilter === 'Усі'
+                ? bookings
+                : bookings.filter(b => (b.status || 'Підтверджено') === clientStatusFilter);
+
+            if (filteredBookings.length === 0) {
                 list.innerHTML = '';
                 empty.classList.remove('hidden');
                 return;
             }
             empty.classList.add('hidden');
-            list.innerHTML = bookings.map(b => {
+            list.innerHTML = filteredBookings.map(b => {
                 const mapQuery = encodeURIComponent(`${b.location}, ${b.address}`);
                 const status = b.status || 'Підтверджено';
                 return `
@@ -2054,11 +2391,13 @@
                         <div class="space-y-1">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs font-bold text-blue-400 uppercase">${b.category}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">${b.format || 'Індивідуальне'}</span>
                                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">${status}</span>
                                 ${b.discountApplied ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-950/60 text-emerald-300 border border-emerald-800/70">-15%</span>' : ''}
                             </div>
                             <h3 class="text-lg font-extrabold text-white">${b.sport} — ${b.coach}</h3>
                             <p class="text-xs text-slate-300"><i class="fa-regular fa-calendar text-blue-400"></i> ${b.date} о ${b.time} (${b.hours} год)</p>
+                            ${b.note ? `<p class="text-xs text-slate-400"><i class="fa-regular fa-comment text-blue-400"></i> ${b.note}</p>` : ''}
                             <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-blue-300 hover:underline">
                                 <i class="fa-solid fa-location-dot"></i>
                                 <span>${b.location} (${b.address})</span>
@@ -2067,6 +2406,9 @@
                         <div class="flex items-center justify-between sm:flex-col sm:items-end gap-2">
                             <span class="text-lg font-black text-blue-400">${b.total} грн</span>
                             <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" onclick="startRescheduleBooking(${b.id})" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white text-xs font-bold transition-colors">
+                                    Перенести
+                                </button>
                                 <button type="button" onclick="repeatBooking(${b.id})" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white text-xs font-bold transition-colors">
                                     Повторити
                                 </button>
